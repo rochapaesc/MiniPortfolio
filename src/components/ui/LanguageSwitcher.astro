@@ -1,0 +1,64 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+import { LOCALE_KEYS, LOCALES } from '@/i18n/config';
+import { resolveLocale, useTranslations } from '@/i18n/utils';
+
+const currentLocale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(currentLocale);
+---
+
+<nav class="language-switcher" aria-label={t('language.label')}>
+  <ul class="language-switcher__list">
+    {LOCALE_KEYS.map((locale) => {
+      const { label, shortLabel, htmlLang } = LOCALES[locale];
+      const isCurrent = locale === currentLocale;
+
+      return (
+        <li>
+          <a
+            class="language-switcher__link"
+            href={getRelativeLocaleUrl(locale)}
+            hreflang={htmlLang}
+            lang={htmlLang}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            <span aria-hidden="true">{shortLabel}</span>
+            <span class="sr-only">{label}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>
+
+<style>
+  .language-switcher__list {
+    display: flex;
+    padding: 2px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .language-switcher__link {
+    display: block;
+    padding: 2px var(--spacing-xs);
+    border-radius: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: var(--letter-spacing-h1);
+    color: var(--color-text-muted);
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .language-switcher__link:hover {
+    color: var(--color-text);
+  }
+
+  .language-switcher__link[aria-current='page'] {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+  }
+</style>

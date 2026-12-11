@@ -2,6 +2,7 @@
 import type { SvgComponent } from 'astro/types';
 
 import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
+import { resolveLocale, useTranslations } from '@/i18n/utils';
 import { isExternalUrl } from '@/utils/url';
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 
 const { label, href, icon: Icon } = Astro.props;
 const isExternal = isExternalUrl(href);
+const t = useTranslations(resolveLocale(Astro.currentLocale));
 ---
 
 <a
@@ -23,7 +25,7 @@ const isExternal = isExternalUrl(href);
   <span class="link-card__label">
     <Icon class="link-card__icon" width={20} height={20} aria-hidden="true" />
     {label}
-    {isExternal && <span class="sr-only">(abre em nova aba)</span>}
+    {isExternal && <span class="sr-only">{t('links.opensInNewTab')}</span>}
   </span>
   <ArrowUpRightIcon class="link-card__arrow" width={16} height={16} aria-hidden="true" />
 </a>

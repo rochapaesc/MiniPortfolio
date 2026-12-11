@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 
+import { resolveLocale, useTranslations } from '@/i18n/utils';
 import type { Profile } from '@/types/profile';
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { profile } = Astro.props;
+const t = useTranslations(resolveLocale(Astro.currentLocale));
 ---
 
 <header class="profile-header">
@@ -16,7 +18,7 @@ const { profile } = Astro.props;
     <img
       class="profile-header__snake"
       src={profile.bannerUrl}
-      alt={profile.bannerAlt}
+      alt={t('profile.bannerAlt')}
       width="880"
       height="192"
       decoding="async"
@@ -26,7 +28,7 @@ const { profile } = Astro.props;
   <Image
     class="profile-header__avatar"
     src={profile.avatarUrl}
-    alt={profile.avatarAlt}
+    alt={t('profile.avatarAlt')}
     width={130}
     height={130}
     densities={[1, 2]}

@@ -1,6 +1,6 @@
 # Mini Portfólio
 
-Este é o meu mini portfólio online, no estilo de um cartão de perfil do Discord, com minhas redes sociais e os projetos fixados no meu GitHub.
+Este é o meu mini portfólio online, no estilo de um cartão de perfil do Discord, com minhas redes sociais e os projetos fixados no meu GitHub. Disponível em português e inglês.
 
 🔗 **https://rochapaesc.github.io/MiniPortfolio/**
 
@@ -22,8 +22,9 @@ src/
 │   ├── projects/    # Cartões de repositórios do GitHub
 │   └── ui/          # Componentes genéricos reutilizáveis (abas, links...)
 ├── config/          # Metadados do site (título, descrição, idioma)
-├── content/         # Textos do perfil em Markdown
+├── content/         # Textos do perfil em Markdown, um diretório por idioma
 ├── data/            # Dados do perfil e links das redes sociais
+├── i18n/            # Idiomas e textos da interface traduzidos
 ├── layouts/         # Estrutura base das páginas (<head>, etc.)
 ├── lib/             # Integrações (API do GitHub, plugins de Markdown)
 ├── loaders/         # Loaders de content collections (repositórios do GitHub)
@@ -37,7 +38,8 @@ Para alterar o conteúdo, basta editar:
 
 - `src/data/profile.ts`: nome, cargo, avatar e banner
 - `src/data/social-links.ts`: links das redes sociais
-- `src/content/sections/*.md`: seções de texto ("Sobre mim", "Nota"...)
+- `src/content/sections/<idioma>/*.md`: seções de texto ("Sobre mim", "Nota"...)
+- `src/i18n/ui.ts`: textos da interface (abas, botões, textos alternativos) em cada idioma
 
 A aba **Projetos** é gerada no build a partir dos repositórios fixados no perfil do GitHub. Para mudar o que aparece, basta fixar ou desafixar repositórios no GitHub. O site é reconstruído a cada push e toda segunda-feira, então as mudanças aparecem sozinhas.
 

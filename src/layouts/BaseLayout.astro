@@ -1,7 +1,11 @@
 ---
 import '@/styles/global.css';
 
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+
 import { SITE } from '@/config/site';
+import { DEFAULT_LOCALE, LOCALE_KEYS, LOCALES } from '@/i18n/config';
+import { resolveLocale, useTranslations } from '@/i18n/utils';
 import { withBase } from '@/utils/url';
 
 interface Props {
@@ -9,12 +13,16 @@ interface Props {
   description?: string;
 }
 
-const { title = SITE.title, description = SITE.description } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const { title = SITE.title, description = t('site.description') } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const alternateLocales = LOCALE_KEYS.filter((key) => key !== locale);
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={LOCALES[locale].htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,15 +33,24 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 
+    <!-- Versões do site em outros idiomas -->
+    {LOCALE_KEYS.map((key) => (
+      <link rel="alternate" hreflang={LOCALES[key].htmlLang} href={getAbsoluteLocaleUrl(key)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl(DEFAULT_LOCALE)} />
+
     <!-- Prévia ao compartilhar o link (Open Graph / Twitter) -->
     <meta property="og:type" content="profile" />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={LOCALES[locale].ogLocale} />
+    {alternateLocales.map((key) => (
+      <meta property="og:locale:alternate" content={LOCALES[key].ogLocale} />
+    ))}
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={SITE.socialImage} />
-    <meta property="og:image:alt" content={`Foto de perfil de ${SITE.title}`} />
+    <meta property="og:image:alt" content={t('profile.avatarAlt')} />
     <meta name="twitter:card" content="summary" />
 
     <!-- Ícones e instalação como app -->

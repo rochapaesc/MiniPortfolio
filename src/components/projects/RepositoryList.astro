@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 
 import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
 import RepositoryCard from '@/components/projects/RepositoryCard.astro';
+import { resolveLocale, useTranslations } from '@/i18n/utils';
 
 interface Props {
   repositories: CollectionEntry<'repositories'>[];
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const { repositories, githubUsername } = Astro.props;
+const t = useTranslations(resolveLocale(Astro.currentLocale));
 const allRepositoriesUrl = `https://github.com/${githubUsername}?tab=repositories`;
 ---
 
@@ -22,13 +24,13 @@ const allRepositoriesUrl = `https://github.com/${githubUsername}?tab=repositorie
     ))}
   </ul>
 ) : (
-  <p class="repo-list__empty">Nenhum projeto para mostrar no momento.</p>
+  <p class="repo-list__empty">{t('repos.empty')}</p>
 )}
 
 <a class="repo-list__all" href={allRepositoriesUrl} target="_blank" rel="noopener noreferrer">
-  Ver todos os repositórios no GitHub
+  {t('repos.viewAll')}
   <ArrowUpRightIcon width={12} height={12} aria-hidden="true" />
-  <span class="sr-only">(abre em nova aba)</span>
+  <span class="sr-only">{t('links.opensInNewTab')}</span>
 </a>
 
 <style>

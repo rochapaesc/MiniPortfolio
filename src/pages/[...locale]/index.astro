@@ -1,0 +1,37 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+
+import ProfileCard from '@/components/profile/ProfileCard.astro';
+import { PROFILE } from '@/data/profile';
+import { SOCIAL_LINKS } from '@/data/social-links';
+import { DEFAULT_LOCALE, LOCALE_KEYS } from '@/i18n/config';
+import { resolveLocale } from '@/i18n/utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { sortByOrder } from '@/utils/collections';
+
+// Gera uma página por idioma: o padrão na raiz, os demais com prefixo (ex.: /en/)
+export const getStaticPaths = (() =>
+  LOCALE_KEYS.map((locale) => ({
+    params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
+  }))) satisfies GetStaticPaths;
+
+const locale = resolveLocale(Astro.currentLocale);
+
+const sections = sortByOrder(
+  await getCollection({
+    name: 'sections',
+    filter: (entry) => entry.id.startsWith(`${locale}/`),
+  }),
+);
+const repositories = sortByOrder(await getCollection({ name: 'repositories' }));
+---
+
+<BaseLayout>
+  <ProfileCard
+    profile={PROFILE}
+    sections={sections}
+    links={SOCIAL_LINKS}
+    repositories={repositories}
+  />
+</BaseLayout>

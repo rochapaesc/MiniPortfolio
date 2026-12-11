@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
 import RepoForkedIcon from '@/assets/icons/repo-forked.svg';
 import StarIcon from '@/assets/icons/star.svg';
+import { pluralKey, resolveLocale, useTranslations } from '@/i18n/utils';
 
 interface Props {
   repository: CollectionEntry<'repositories'>['data'];
@@ -11,6 +12,8 @@ interface Props {
 
 const { repository } = Astro.props;
 const { name, description, url, homepageUrl, stars, forks, language } = repository;
+const t = useTranslations(resolveLocale(Astro.currentLocale));
+const opensInNewTab = t('links.opensInNewTab');
 ---
 
 <article class="repo-card">
@@ -18,7 +21,7 @@ const { name, description, url, homepageUrl, stars, forks, language } = reposito
     <!-- O link do título cobre o cartão inteiro (ver ::after) -->
     <a class="repo-card__link" href={url} target="_blank" rel="noopener noreferrer">
       {name}
-      <span class="sr-only">(abre em nova aba)</span>
+      <span class="sr-only">{opensInNewTab}</span>
     </a>
   </h3>
 
@@ -39,21 +42,23 @@ const { name, description, url, homepageUrl, stars, forks, language } = reposito
       <span class="repo-card__stat">
         <StarIcon width={14} height={14} aria-hidden="true" />
         {stars}
-        <span class="sr-only">{stars === 1 ? 'estrela' : 'estrelas'}</span>
+        <span class="sr-only">{t(pluralKey('repos.star', stars))}</span>
       </span>
     )}
     {forks > 0 && (
       <span class="repo-card__stat">
         <RepoForkedIcon width={14} height={14} aria-hidden="true" />
         {forks}
-        <span class="sr-only">{forks === 1 ? 'fork' : 'forks'}</span>
+        <span class="sr-only">{t(pluralKey('repos.fork', forks))}</span>
       </span>
     )}
     {homepageUrl && (
       <a class="repo-card__homepage" href={homepageUrl} target="_blank" rel="noopener noreferrer">
-        Site
+        {t('repos.homepage')}
         <ArrowUpRightIcon width={12} height={12} aria-hidden="true" />
-        <span class="sr-only">de {name} (abre em nova aba)</span>
+        <span class="sr-only">
+          {t('repos.homepageOf', { name })} {opensInNewTab}
+        </span>
       </a>
     )}
   </footer>
