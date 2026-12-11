@@ -15,6 +15,8 @@ interface Props {
   work: CollectionEntry<'works'>['data'];
   /** Quando todos os trabalhos estão em produção, o status aparece uma vez no título da seção. */
   showStatus?: boolean;
+  /** O card ocupa a linha inteira da grade no desktop. */
+  wide?: boolean;
 }
 
 const LINK_ICONS = {
@@ -24,13 +26,18 @@ const LINK_ICONS = {
   'app-store': BrandAppleIcon,
 } as const;
 
-const { work, showStatus = true } = Astro.props;
+const { work, showStatus = true, wide = false } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
 const meta = [...work.stack, work.year].filter(Boolean);
 // O print também leva ao primeiro link, para quem clica na imagem
 const primaryLink = work.private ? undefined : work.links[0];
+
+// Largura do print em cada faixa de tela; o card largo fica lado a lado com o texto acima de 1150px
+const imageSizes = wide
+  ? '(min-width: 1150px) 300px, (min-width: 900px) 60vw, (min-width: 640px) 520px, calc(100vw - 82px)'
+  : '(min-width: 1120px) 320px, (min-width: 900px) 28vw, (min-width: 640px) 520px, calc(100vw - 82px)';
 ---
 
 <article class="work-card">
@@ -38,19 +45,14 @@ const primaryLink = work.private ? undefined : work.links[0];
     <div class="work-card__media">
       {primaryLink ? (
         <a href={primaryLink.url} tabindex="-1" aria-hidden="true">
-          <Image
-            src={work.image}
-            alt=""
-            widths={[400, 640, 960, 1280]}
-            sizes="(min-width: 1120px) 320px, (min-width: 900px) 28vw, (min-width: 640px) 520px, calc(100vw - 82px)"
-          />
+          <Image src={work.image} alt="" widths={[400, 640, 960, 1280]} sizes={imageSizes} />
         </a>
       ) : (
         <Image
           src={work.image}
           alt={t('works.screenshotAlt', { name: work.name })}
           widths={[400, 640, 960, 1280]}
-          sizes="(min-width: 1120px) 320px, (min-width: 900px) 28vw, (min-width: 640px) 520px, calc(100vw - 82px)"
+          sizes={imageSizes}
         />
       )}
     </div>
@@ -179,6 +181,19 @@ const primaryLink = work.private ? undefined : work.links[0];
 
   .work-card__meta li:not(:last-child)::after {
     content: ' ·';
+  }
+
+  /* Com espaço sobrando (o card largo), print e texto ficam lado a lado */
+  @container (min-width: 560px) {
+    .work-card {
+      flex-direction: row;
+      gap: var(--space-6);
+    }
+
+    .work-card__media {
+      flex: 0 0 48%;
+      align-self: flex-start;
+    }
   }
 
   .work-card__links {

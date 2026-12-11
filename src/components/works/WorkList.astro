@@ -9,13 +9,16 @@ interface Props {
 }
 
 const { works, showStatus } = Astro.props;
+
+// Com número ímpar de trabalhos, o último ocupa a linha inteira da grade em vez de ficar sozinho
+const isWide = (index: number) => works.length % 2 === 1 && index === works.length - 1;
 ---
 
 <!-- Uma coluna no celular; grade de duas colunas no desktop -->
 <ul class="work-list">
-  {works.map(({ data }) => (
-    <li>
-      <WorkCard work={data} showStatus={showStatus} />
+  {works.map(({ data }, index) => (
+    <li class:list={{ 'work-list__item--wide': isWide(index) }}>
+      <WorkCard work={data} showStatus={showStatus} wide={isWide(index)} />
     </li>
   ))}
 </ul>
@@ -28,11 +31,17 @@ const { works, showStatus } = Astro.props;
 
   .work-list > li {
     display: flex;
+    /* O card escolhe o layout pela largura que recebe, não pela tela */
+    container-type: inline-size;
   }
 
   @media (min-width: 900px) {
     .work-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-list__item--wide {
+      grid-column: 1 / -1;
     }
   }
 </style>

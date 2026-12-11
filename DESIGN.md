@@ -23,6 +23,7 @@ decorative widgets.
 - Page padding: `20px` mobile, `32px` tablet, `48px` desktop.
 - Column gap: `64px`. Section gap (main): `56px`.
 - Main column: Works (one column on mobile, a 2-column grid from 900px) → Open source → footer.
+- With an odd number of works, the last card spans the whole grid row. A card at least 560px wide (container query) puts the screenshot beside the text.
 - A skip link ("Pular para os trabalhos") appears on keyboard focus.
 
 ## Color
