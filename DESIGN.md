@@ -59,7 +59,7 @@ Rules:
 
 Families (self-hosted with Fontsource):
 
-- **Geist** (variable) for everything readable, including the headline and footer.
+- **Geist** (variable) for everything readable, including the headline.
 - **Geist Mono** (variable) only for data: stack, year, language and star counts, the e-mail
   address. Never as a "technical" costume.
 
@@ -137,7 +137,8 @@ from `src/data/repository-descriptions.ts` in each language, with GitHub's text 
 
 **Language switcher.** Two-option segmented control, `radius-full`, `text-xs`.
 
-**Footer.** Top hairline, `text-sm`: contact e-mail, Lattes CV, site source, copyright.
+**Footer.** Top hairline and the copyright line in `text-sm` `text-subtle`. Contact and links
+live in the profile only.
 
 ## Imagery and icons
 

@@ -27,9 +27,7 @@ const ptBr = {
   'repos.viewAll': 'Ver todos no GitHub',
   'repos.star.one': 'estrela',
   'repos.star.other': 'estrelas',
-  'footer.contact': 'Contato',
   'links.lattes': 'Currículo Lattes',
-  'footer.source': 'Código-fonte do site',
   'language.label': 'Idioma',
 } as const;
 
@@ -63,9 +61,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     'repos.viewAll': 'See all on GitHub',
     'repos.star.one': 'star',
     'repos.star.other': 'stars',
-    'footer.contact': 'Contact',
     'links.lattes': 'Lattes CV (Brazilian academic record)',
-    'footer.source': 'Site source code',
     'language.label': 'Language',
   },
 };

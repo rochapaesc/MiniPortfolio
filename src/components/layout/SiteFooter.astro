@@ -1,67 +1,21 @@
 ---
 import { SITE } from '@/config/site';
-import { PROFILE } from '@/data/profile';
-import { resolveLocale, useTranslations } from '@/i18n/utils';
 
-const t = useTranslations(resolveLocale(Astro.currentLocale));
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <!-- Contato repetido no fim, para não obrigar a voltar ao topo no celular -->
-  <p class="site-footer__contact">
-    {t('footer.contact')}: <a href={`mailto:${PROFILE.contactEmail}`}>{PROFILE.contactEmail}</a>
-  </p>
-  <ul class="site-footer__links">
-    <li>
-      <a href={PROFILE.lattesUrl}>{t('links.lattes')}</a>
-    </li>
-    <li>
-      <a href={SITE.sourceUrl}>{t('footer.source')}</a>
-    </li>
-  </ul>
-  <p class="site-footer__copyright">
+  <p>
     © {year} {SITE.title}
   </p>
 </footer>
 
 <style>
   .site-footer {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
     padding-top: var(--space-6);
     border-top: 1px solid var(--color-border);
     font: var(--text-sm);
     font-weight: 400;
     color: var(--color-text-subtle);
-  }
-
-  .site-footer__contact {
-    color: var(--color-text);
-  }
-
-  .site-footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--space-5);
-  }
-
-  .site-footer a {
-    /* Área de toque de 44px sem mudar o espaçamento visual do texto */
-    display: inline-block;
-    padding-block: 12px;
-    margin-block: -6px;
-    text-decoration: underline;
-    text-decoration-color: var(--color-border-strong);
-    text-underline-offset: 4px;
-    transition:
-      color var(--transition-fast),
-      text-decoration-color var(--transition-fast);
-  }
-
-  .site-footer a:hover {
-    color: var(--color-text);
-    text-decoration-color: currentColor;
   }
 </style>
