@@ -3,6 +3,9 @@ order: 1
 featured: true
 status: live
 image: ../../assets/works/weducar.png
+role: Full-stack
+stack: [Python/Django, PostgreSQL, React/Next.js, Flutter]
+year: 2025
 description:
   pt-br: Sistema de gestão escolar com notas, boletins, frequência e comunicação com as famílias pelo WhatsApp.
   en: School management system with grades, report cards, attendance and parent communication over WhatsApp.

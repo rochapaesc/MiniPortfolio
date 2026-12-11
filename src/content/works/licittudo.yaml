@@ -2,6 +2,9 @@ name: Licittudo
 order: 3
 status: live
 image: ../../assets/works/licittudo.png
+role: Full-stack
+stack: [Python/Django, PostgreSQL, React/Next.js, Flutter]
+year: 2026
 description:
   pt-br: Plataforma de orçamentos de obras e licitações, integrada às bases SINAPI, SICRO, ORSE e SEINFRA.
   en: Construction and public tender budgeting platform, built on Brazil's SINAPI, SICRO, ORSE and SEINFRA price databases.

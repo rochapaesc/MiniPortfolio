@@ -50,7 +50,13 @@ const meta = [work.role, ...work.stack, work.year].filter(Boolean);
 
     <p class="work-card__description">{work.description[locale]}</p>
 
-    {meta.length > 0 && <p class="work-card__meta">{meta.join(' · ')}</p>}
+    {meta.length > 0 && (
+      <ul class="work-card__meta">
+        {meta.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    )}
 
     {work.private ? (
       <p class="work-card__private">
@@ -129,9 +135,21 @@ const meta = [work.role, ...work.stack, work.year].filter(Boolean);
     color: var(--color-text-muted);
   }
 
+  /* Papel · stack · ano. A linha só quebra entre itens, nunca no meio de um */
   .work-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5ch;
     font: var(--text-meta);
     color: var(--color-text-subtle);
+  }
+
+  .work-card__meta li {
+    white-space: nowrap;
+  }
+
+  .work-card__meta li:not(:last-child)::after {
+    content: ' ·';
   }
 
   .work-card__links {
