@@ -2,7 +2,7 @@ name: Weducar
 order: 1
 status: live
 image: ../../assets/works/weducar.png
-stack: [Python/Django, PostgreSQL, React, Astro]
+stack: [Python/Django, PostgreSQL, Redis, React, Astro]
 year: 2025
 description:
   pt-br: Sistema de gestão escolar com notas, boletins, frequência e comunicação com as famílias pelo WhatsApp.

@@ -2,7 +2,7 @@ name: WScan
 order: 2
 status: live
 image: ../../assets/works/wscan.png
-stack: [Python/Django, PostgreSQL, React, Flutter]
+stack: [Python/Django, PostgreSQL, Redis, React, Flutter]
 year: 2026
 description:
   pt-br: Correção automática de provas pelo celular, a partir da foto do cartão-resposta.

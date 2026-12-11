@@ -2,7 +2,7 @@ name: Licittudo
 order: 3
 status: live
 image: ../../assets/works/licittudo.png
-stack: [Python/Django, PostgreSQL, React, Astro]
+stack: [Python/Django, PostgreSQL, Redis, React, Astro]
 year: 2026
 description:
   pt-br: Plataforma de orçamentos de obras e licitações, integrada às bases SINAPI, SICRO, ORSE e SEINFRA.

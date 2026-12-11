@@ -61,7 +61,7 @@ name: WScan
 order: 2 # posição na lista
 status: live # live, development ou archived
 image: ../../assets/works/wscan.png # opcional
-stack: [Python/Django, PostgreSQL, React, Flutter]
+stack: [Python/Django, PostgreSQL, Redis, React, Flutter]
 year: 2026
 private: false # true esconde os links e mostra um cadeado
 description:
