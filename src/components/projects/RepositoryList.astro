@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
+import RepositoryCard from '@/components/projects/RepositoryCard.astro';
+
+interface Props {
+  repositories: CollectionEntry<'repositories'>[];
+  githubUsername: string;
+}
+
+const { repositories, githubUsername } = Astro.props;
+const allRepositoriesUrl = `https://github.com/${githubUsername}?tab=repositories`;
+---
+
+{repositories.length > 0 ? (
+  <ul class="repo-list">
+    {repositories.map(({ data }) => (
+      <li>
+        <RepositoryCard repository={data} />
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="repo-list__empty">Nenhum projeto para mostrar no momento.</p>
+)}
+
+<a class="repo-list__all" href={allRepositoriesUrl} target="_blank" rel="noopener noreferrer">
+  Ver todos os repositórios no GitHub
+  <ArrowUpRightIcon width={12} height={12} aria-hidden="true" />
+  <span class="sr-only">(abre em nova aba)</span>
+</a>
+
+<style>
+  .repo-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .repo-list__empty {
+    font-size: var(--font-size-body);
+    color: var(--color-text-muted);
+  }
+
+  .repo-list__all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    margin-top: var(--spacing-md);
+    font-size: 13px;
+    color: var(--color-link);
+  }
+
+  .repo-list__all:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .repo-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

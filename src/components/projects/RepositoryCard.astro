@@ -1,0 +1,155 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
+import RepoForkedIcon from '@/assets/icons/repo-forked.svg';
+import StarIcon from '@/assets/icons/star.svg';
+
+interface Props {
+  repository: CollectionEntry<'repositories'>['data'];
+}
+
+const { repository } = Astro.props;
+const { name, description, url, homepageUrl, stars, forks, language } = repository;
+---
+
+<article class="repo-card">
+  <h3 class="repo-card__title">
+    <!-- O link do título cobre o cartão inteiro (ver ::after) -->
+    <a class="repo-card__link" href={url} target="_blank" rel="noopener noreferrer">
+      {name}
+      <span class="sr-only">(abre em nova aba)</span>
+    </a>
+  </h3>
+
+  {description && <p class="repo-card__description">{description}</p>}
+
+  <footer class="repo-card__meta">
+    {language && (
+      <span class="repo-card__language">
+        <span
+          class="repo-card__language-dot"
+          style={{ '--language-color': language.color ?? 'var(--color-text-muted)' }}
+          aria-hidden="true"
+        />
+        {language.name}
+      </span>
+    )}
+    {stars > 0 && (
+      <span class="repo-card__stat">
+        <StarIcon width={14} height={14} aria-hidden="true" />
+        {stars}
+        <span class="sr-only">{stars === 1 ? 'estrela' : 'estrelas'}</span>
+      </span>
+    )}
+    {forks > 0 && (
+      <span class="repo-card__stat">
+        <RepoForkedIcon width={14} height={14} aria-hidden="true" />
+        {forks}
+        <span class="sr-only">{forks === 1 ? 'fork' : 'forks'}</span>
+      </span>
+    )}
+    {homepageUrl && (
+      <a class="repo-card__homepage" href={homepageUrl} target="_blank" rel="noopener noreferrer">
+        Site
+        <ArrowUpRightIcon width={12} height={12} aria-hidden="true" />
+        <span class="sr-only">de {name} (abre em nova aba)</span>
+      </a>
+    )}
+  </footer>
+</article>
+
+<style>
+  .repo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    height: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .repo-card:hover {
+    border-color: var(--color-border-hover);
+    background-color: var(--color-surface-hover);
+  }
+
+  /* O foco do link é mostrado no cartão inteiro */
+  .repo-card:has(.repo-card__link:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .repo-card__title {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .repo-card__link:focus-visible {
+    outline: none;
+  }
+
+  .repo-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .repo-card__description {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: var(--line-height-body);
+    color: var(--color-text-muted);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .repo-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: auto;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .repo-card__language,
+  .repo-card__stat,
+  .repo-card__homepage {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+  }
+
+  .repo-card__language-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--language-color);
+  }
+
+  /* Fica acima do link que cobre o cartão, para continuar clicável */
+  .repo-card__homepage {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+    color: var(--color-link);
+  }
+
+  .repo-card__homepage:hover {
+    text-decoration: underline;
+  }
+
+  .repo-card__homepage svg {
+    color: currentColor;
+  }
+</style>

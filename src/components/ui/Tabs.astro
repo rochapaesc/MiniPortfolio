@@ -1,0 +1,140 @@
+---
+// Abas acessíveis (padrão WAI-ARIA): os painéis são passados no slot com <TabPanel>.
+export interface Tab {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  tabs: Tab[];
+  label: string;
+}
+
+const { tabs, label } = Astro.props;
+---
+
+<ui-tabs class="tabs">
+  <div class="tabs__list" role="tablist" aria-label={label} data-tablist>
+    {tabs.map((tab, index) => (
+      <button
+        class="tabs__tab"
+        type="button"
+        role="tab"
+        id={`tab-${tab.id}`}
+        aria-controls={`panel-${tab.id}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? 0 : -1}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="tabs__panels">
+    <slot />
+  </div>
+
+  <!-- Sem JavaScript, todos os painéis ficam visíveis e as abas somem -->
+  <noscript>
+    <style>
+      [data-tablist] {
+        display: none !important;
+      }
+
+      [data-tab-panel] {
+        grid-area: auto !important;
+        visibility: visible !important;
+      }
+    </style>
+  </noscript>
+</ui-tabs>
+
+<script>
+  class TabsElement extends HTMLElement {
+    private tabs: HTMLButtonElement[] = [];
+
+    connectedCallback() {
+      this.tabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+
+      for (const tab of this.tabs) {
+        tab.addEventListener('click', () => this.select(tab));
+        tab.addEventListener('keydown', (event) => this.handleKeydown(event, tab));
+      }
+    }
+
+    private select(tab: HTMLButtonElement, { focus = false } = {}) {
+      for (const current of this.tabs) {
+        const isSelected = current === tab;
+        current.setAttribute('aria-selected', String(isSelected));
+        current.tabIndex = isSelected ? 0 : -1;
+
+        const panelId = current.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) panel.hidden = !isSelected;
+      }
+
+      if (focus) tab.focus();
+    }
+
+    // Setas alternam entre as abas; Home/End vão para a primeira/última
+    private handleKeydown(event: KeyboardEvent, tab: HTMLButtonElement) {
+      const index = this.tabs.indexOf(tab);
+      const lastIndex = this.tabs.length - 1;
+
+      const nextIndex = {
+        ArrowRight: index === lastIndex ? 0 : index + 1,
+        ArrowLeft: index === 0 ? lastIndex : index - 1,
+        Home: 0,
+        End: lastIndex,
+      }[event.key];
+
+      if (nextIndex === undefined) return;
+
+      event.preventDefault();
+      this.select(this.tabs[nextIndex]!, { focus: true });
+    }
+  }
+
+  customElements.define('ui-tabs', TabsElement);
+</script>
+
+<style>
+  .tabs {
+    display: block;
+  }
+
+  .tabs__list {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  /* Painéis empilhados na mesma célula: o cartão fica com a altura do maior e não "pula" */
+  .tabs__panels {
+    display: grid;
+  }
+
+  .tabs__tab {
+    margin-bottom: -1px;
+    padding: 0 0 var(--spacing-xs);
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    font-size: var(--font-size-body);
+    color: var(--color-text-muted);
+    background: none;
+    cursor: pointer;
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .tabs__tab:hover {
+    color: var(--color-text);
+  }
+
+  .tabs__tab[aria-selected='true'] {
+    border-bottom-color: var(--color-text);
+    color: var(--color-text);
+  }
+</style>

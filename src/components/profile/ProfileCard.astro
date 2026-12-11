@@ -4,16 +4,25 @@ import type { CollectionEntry } from 'astro:content';
 import ProfileHeader from '@/components/profile/ProfileHeader.astro';
 import ProfileSection from '@/components/profile/ProfileSection.astro';
 import SocialLinkList from '@/components/profile/SocialLinkList.astro';
+import RepositoryList from '@/components/projects/RepositoryList.astro';
 import Separator from '@/components/ui/Separator.astro';
+import TabPanel from '@/components/ui/TabPanel.astro';
+import Tabs, { type Tab } from '@/components/ui/Tabs.astro';
 import type { Profile, SocialLink } from '@/types/profile';
 
 interface Props {
   profile: Profile;
   sections: CollectionEntry<'sections'>[];
   links: SocialLink[];
+  repositories: CollectionEntry<'repositories'>[];
 }
 
-const { profile, sections, links } = Astro.props;
+const { profile, sections, links, repositories } = Astro.props;
+
+const tabs: Tab[] = [
+  { id: 'profile', label: 'Perfil' },
+  { id: 'projects', label: 'Projetos' },
+];
 ---
 
 <main class="profile-card">
@@ -26,17 +35,23 @@ const { profile, sections, links } = Astro.props;
         <p class="profile-card__headline">{profile.headline}</p>
       </div>
 
-      <Separator />
+      <Tabs tabs={tabs} label="Seções do perfil">
+        <TabPanel id="profile" selected>
+          <div class="profile-card__content">
+            {sections.map((section) => (
+              <ProfileSection section={section} />
+            ))}
 
-      <div class="profile-card__content">
-        {sections.map((section) => (
-          <ProfileSection section={section} />
-        ))}
+            <Separator />
 
-        <Separator />
+            <SocialLinkList links={links} />
+          </div>
+        </TabPanel>
 
-        <SocialLinkList links={links} />
-      </div>
+        <TabPanel id="projects">
+          <RepositoryList repositories={repositories} githubUsername={profile.githubUsername} />
+        </TabPanel>
+      </Tabs>
     </div>
   </div>
 </main>

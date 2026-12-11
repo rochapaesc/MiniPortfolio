@@ -1,6 +1,6 @@
 # Mini Portfólio
 
-Este é o meu mini portfólio online, no estilo de um cartão de perfil, onde compartilho links para as minhas redes sociais.
+Este é o meu mini portfólio online, no estilo de um cartão de perfil do Discord, com minhas redes sociais e os projetos fixados no meu GitHub.
 
 🔗 **https://rochapaesc.github.io/MiniPortfolio/**
 
@@ -19,12 +19,14 @@ src/
 ├── assets/          # Ícones e imagens processados no build
 ├── components/
 │   ├── profile/     # Partes do cartão de perfil
-│   └── ui/          # Componentes genéricos reutilizáveis
+│   ├── projects/    # Cartões de repositórios do GitHub
+│   └── ui/          # Componentes genéricos reutilizáveis (abas, links...)
 ├── config/          # Metadados do site (título, descrição, idioma)
 ├── content/         # Textos do perfil em Markdown
 ├── data/            # Dados do perfil e links das redes sociais
 ├── layouts/         # Estrutura base das páginas (<head>, etc.)
-├── lib/             # Plugins e integrações (ex.: Markdown)
+├── lib/             # Integrações (API do GitHub, plugins de Markdown)
+├── loaders/         # Loaders de content collections (repositórios do GitHub)
 ├── pages/           # Rotas do site
 ├── styles/          # Estilos globais e tokens
 ├── types/           # Tipos TypeScript compartilhados
@@ -37,6 +39,8 @@ Para alterar o conteúdo, basta editar:
 - `src/data/social-links.ts`: links das redes sociais
 - `src/content/sections/*.md`: seções de texto ("Sobre mim", "Nota"...)
 
+A aba **Projetos** é gerada no build a partir dos repositórios fixados no perfil do GitHub. Para mudar o que aparece, basta fixar ou desafixar repositórios no GitHub. O site é reconstruído a cada push e toda segunda-feira, então as mudanças aparecem sozinhas.
+
 ## 💻 Rodando localmente
 
 Requer Node.js na versão do arquivo `.nvmrc`.
@@ -45,6 +49,12 @@ Requer Node.js na versão do arquivo `.nvmrc`.
 nvm use
 npm install
 npm run dev
+```
+
+Sem token, a aba Projetos mostra os repositórios atualizados mais recentemente. Para ver os fixados, defina `GITHUB_TOKEN` (veja `.env.example`):
+
+```bash
+GITHUB_TOKEN=$(gh auth token) npm run dev
 ```
 
 | Comando                | Ação                                   |
