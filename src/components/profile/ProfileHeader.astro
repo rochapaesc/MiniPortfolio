@@ -58,6 +58,9 @@ const t = useTranslations(resolveLocale(Astro.currentLocale));
     </div>
     <!-- Endereço visível e selecionável, para quem não usa um app de e-mail -->
     <p class="profile__email">{profile.contactEmail}</p>
+    <a class="profile__lattes" href={profile.lattesUrl}>
+      {t('links.lattes')}
+    </a>
   </div>
 
   <SocialLinkList links={links} />
@@ -147,6 +150,26 @@ const t = useTranslations(resolveLocale(Astro.currentLocale));
     color: var(--color-text-subtle);
     user-select: all;
     overflow-wrap: anywhere;
+  }
+
+  .profile__lattes {
+    /* Área de toque de 44px sem afastar o link do e-mail */
+    align-self: flex-start;
+    padding-block: 12px;
+    margin-block: -12px;
+    font: var(--text-sm);
+    color: var(--color-text-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 4px;
+    transition:
+      color var(--transition-fast),
+      text-decoration-color var(--transition-fast);
+  }
+
+  .profile__lattes:hover {
+    color: var(--color-text);
+    text-decoration-color: currentColor;
   }
 
   .profile > :global(.social-links) {

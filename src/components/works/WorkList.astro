@@ -11,7 +11,7 @@ interface Props {
 const { works, showStatus } = Astro.props;
 ---
 
-<!-- Um trabalho por linha, na largura toda da coluna: o print é o que mais importa -->
+<!-- Uma coluna no celular; grade de duas colunas no desktop -->
 <ul class="work-list">
   {works.map(({ data }) => (
     <li>
@@ -24,5 +24,15 @@ const { works, showStatus } = Astro.props;
   .work-list {
     display: grid;
     gap: var(--space-5);
+  }
+
+  .work-list > li {
+    display: flex;
+  }
+
+  @media (min-width: 900px) {
+    .work-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

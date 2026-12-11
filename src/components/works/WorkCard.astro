@@ -42,7 +42,7 @@ const primaryLink = work.private ? undefined : work.links[0];
             src={work.image}
             alt=""
             widths={[400, 640, 960, 1280]}
-            sizes="(min-width: 900px) 600px, (min-width: 640px) 520px, calc(100vw - 82px)"
+            sizes="(min-width: 1120px) 320px, (min-width: 900px) 28vw, (min-width: 640px) 520px, calc(100vw - 82px)"
           />
         </a>
       ) : (
@@ -50,7 +50,7 @@ const primaryLink = work.private ? undefined : work.links[0];
           src={work.image}
           alt={t('works.screenshotAlt', { name: work.name })}
           widths={[400, 640, 960, 1280]}
-          sizes="(min-width: 900px) 600px, (min-width: 640px) 520px, calc(100vw - 82px)"
+          sizes="(min-width: 1120px) 320px, (min-width: 900px) 28vw, (min-width: 640px) 520px, calc(100vw - 82px)"
         />
       )}
     </div>
@@ -96,6 +96,7 @@ const primaryLink = work.private ? undefined : work.links[0];
 
 <style>
   .work-card {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
@@ -138,6 +139,7 @@ const primaryLink = work.private ? undefined : work.links[0];
   }
 
   .work-card__body {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
@@ -152,7 +154,7 @@ const primaryLink = work.private ? undefined : work.links[0];
   }
 
   .work-card__title {
-    font: var(--text-title);
+    font: var(--text-heading);
     letter-spacing: var(--tracking-tight);
   }
 
@@ -184,7 +186,9 @@ const primaryLink = work.private ? undefined : work.links[0];
     flex-wrap: wrap;
     gap: var(--space-1);
     /* Alinha o texto do primeiro botão com o restante do conteúdo */
-    margin: var(--space-1) 0 0 calc(var(--space-3) * -1);
+    /* margin-top: auto alinha os botões na base, mesmo com descrições de tamanhos diferentes */
+    margin: auto 0 0 calc(var(--space-3) * -1);
+    padding-top: var(--space-1);
   }
 
   .work-card__private {

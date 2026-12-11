@@ -28,7 +28,7 @@ const ptBr = {
   'repos.star.one': 'estrela',
   'repos.star.other': 'estrelas',
   'footer.contact': 'Contato',
-  'footer.lattes': 'Currículo Lattes',
+  'links.lattes': 'Currículo Lattes',
   'footer.source': 'Código-fonte do site',
   'language.label': 'Idioma',
 } as const;
@@ -64,7 +64,7 @@ export const ui: Record<Locale, Record<UiKey, string>> = {
     'repos.star.one': 'star',
     'repos.star.other': 'stars',
     'footer.contact': 'Contact',
-    'footer.lattes': 'Lattes CV (Brazilian academic record)',
+    'links.lattes': 'Lattes CV (Brazilian academic record)',
     'footer.source': 'Site source code',
     'language.label': 'Language',
   },

@@ -22,7 +22,7 @@ decorative widgets.
 - Everything is left-aligned at every width.
 - Page padding: `20px` mobile, `32px` tablet, `48px` desktop.
 - Column gap: `64px`. Section gap (main): `56px`.
-- Main column: Works (one per row, full width) → Open source → footer.
+- Main column: Works (one column on mobile, a 2-column grid from 900px) → Open source → footer.
 - A skip link ("Pular para os trabalhos") appears on keyboard focus.
 
 ## Color
@@ -65,14 +65,13 @@ Families (self-hosted with Fontsource):
 
 | Token            | Size / line height | Weight | Use                               |
 | ---------------- | ------------------ | ------ | --------------------------------- |
-| `--text-title`   | 24px / 1.25        | 600    | Name, work titles                 |
-| `--text-heading` | 20px / 1.3         | 600    | Section headings                  |
+| `--text-title`   | 24px / 1.25        | 600    | Name                              |
+| `--text-heading` | 20px / 1.3         | 600    | Section headings, work titles     |
 | `--text-body`    | 16px / 1.6         | 400    | Bio, descriptions                 |
 | `--text-sm`      | 14px / 1.5         | 500    | Buttons, links, headline, footer  |
 | `--text-meta`    | 13px / 1.4         | 400    | Geist Mono data, tabular numerals |
 | `--text-xs`      | 12px / 1.4         | 500    | Badges, language switcher         |
 
-- Work titles are as large as the name: the work, not the profile, carries the page.
 - Sentence case everywhere. Letter-spacing `-0.02em` on 24px, `0` below.
 - Prose width at most 65 characters.
 - Lists of items (headline, stack) wrap between items, never inside one.
@@ -98,7 +97,8 @@ Every interactive target is at least 44×44px.
 
 **Profile.** Mobile: 56px avatar beside name and headline, language switcher in the corner, the
 two buttons side by side. Desktop: vertical column, 96px avatar, buttons stacked. The contact
-e-mail is printed under the buttons as selectable text.
+e-mail is printed under the buttons as selectable text, followed by a text link to the
+Lattes CV.
 
 **Button.** Min height 44px, padding `0 16px`, `radius-md`, `text-sm`, icon 18px + 8px gap.
 
@@ -111,12 +111,13 @@ e-mail is printed under the buttons as selectable text.
 **Icon button.** 44×44, `radius-full`, secondary style, monochrome icon 20px, accessible label.
 Used for secondary profiles (GitHub, Instagram).
 
-**Work card.** `surface`, `border`, `radius-lg`, padding 20px, one per row.
+**Work card.** `surface`, `border`, `radius-lg`, padding 20px. Cards in a row share a height and
+keep their buttons on the bottom edge.
 
 - Screenshot on top: 16:10, `radius-md`, 1px `border`, cropped from the top, dimmed slightly in
   dark mode. It links to the work's first link (hidden from assistive tech, which gets the button).
   Without a screenshot the card is text only (no placeholder).
-- Title (`text-title`) and, when needed, the status badge on the same line.
+- Title (`text-heading`) and, when needed, the status badge on the same line.
 - Description (`text-body`, `text-muted`), the facts of what the system does.
 - Data row in Geist Mono (`text-meta`, `text-subtle`): stack · year.
 - Actions: quiet buttons ("Ver site", "Repositório", "Google Play"). Private work shows a lock and
