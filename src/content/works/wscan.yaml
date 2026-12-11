@@ -1,0 +1,10 @@
+name: WScan
+order: 2
+status: live
+image: ../../assets/works/wscan.png
+description:
+  pt-br: Correção automática de provas pelo celular, a partir da foto do cartão-resposta.
+  en: Automatic test grading from a phone photo of the answer sheet.
+links:
+  - type: website
+    url: https://wscan.com.br/

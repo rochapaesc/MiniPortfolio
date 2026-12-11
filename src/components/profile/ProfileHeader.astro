@@ -1,79 +1,118 @@
 ---
 import { Image } from 'astro:assets';
+import FileCvIcon from '@tabler/icons/outline/file-cv.svg';
+import MailIcon from '@tabler/icons/outline/mail.svg';
 
+import SocialLinkList from '@/components/profile/SocialLinkList.astro';
+import Button from '@/components/ui/Button.astro';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher.astro';
 import { resolveLocale, useTranslations } from '@/i18n/utils';
-import type { Profile } from '@/types/profile';
+import type { Profile, SocialLink } from '@/types/profile';
 
 interface Props {
   profile: Profile;
+  links: SocialLink[];
 }
 
-const { profile } = Astro.props;
+const { profile, links } = Astro.props;
 const t = useTranslations(resolveLocale(Astro.currentLocale));
 ---
 
-<header class="profile-header">
-  <div class="profile-header__banner">
-    <!-- <img> comum de propósito: o SVG remoto é atualizado diariamente e não deve ser otimizado no build -->
-    <img
-      class="profile-header__snake"
-      src={profile.bannerUrl}
-      alt={t('profile.bannerAlt')}
-      width="880"
-      height="192"
-      decoding="async"
-    />
-  </div>
+<!-- Coluna de apresentação: fixa à esquerda no desktop, topo da página no celular -->
+<header class="profile">
+  <LanguageSwitcher />
 
   <Image
-    class="profile-header__avatar"
+    class="profile__avatar"
     src={profile.avatarUrl}
     alt={t('profile.avatarAlt')}
-    width={130}
-    height={130}
+    width={96}
+    height={96}
     densities={[1, 2]}
     loading="eager"
     fetchpriority="high"
   />
+
+  <div>
+    <h1 class="profile__name">{profile.name}</h1>
+    <p class="profile__headline">{profile.headline}</p>
+  </div>
+
+  <p class="profile__bio">{t('profile.bio')}</p>
+
+  <div class="profile__actions">
+    <Button variant="primary" href={`mailto:${profile.contactEmail}`} icon={MailIcon}>
+      {t('actions.contact')}
+    </Button>
+    <Button href={profile.resumeUrl} icon={FileCvIcon}>
+      {t('actions.resume')}
+    </Button>
+  </div>
+
+  <SocialLinkList links={links} />
 </header>
 
 <style>
-  .profile-header {
-    position: relative;
-    /* Reserva espaço para a metade do avatar que fica abaixo do banner */
-    padding-bottom: calc(var(--avatar-size) / 2);
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    text-align: center;
   }
 
-  .profile-header__banner {
-    height: var(--banner-height);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    background-color: var(--color-surface-sunken);
+  .profile > :global(.language-switcher) {
+    align-self: flex-end;
   }
 
-  .profile-header__snake {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    /* Afasta a animação da área ocupada pelo avatar */
-    padding: 0 var(--spacing-md) 0
-      calc(var(--avatar-offset-x) + var(--avatar-size) + var(--spacing-xs));
+  .profile__avatar {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
   }
 
-  .profile-header__avatar {
-    position: absolute;
-    top: calc(var(--banner-height) - var(--avatar-size) / 2);
-    left: var(--avatar-offset-x);
-    width: var(--avatar-size);
-    height: var(--avatar-size);
-    border: var(--avatar-border) solid var(--color-surface-card);
-    border-radius: 50%;
-    background-color: var(--color-surface-card);
+  .profile__name {
+    font: var(--text-title);
+    letter-spacing: var(--tracking-tight);
   }
 
-  @media (max-width: 768px) {
-    .profile-header__snake {
-      padding: 0 var(--spacing-md);
-      object-position: right center;
+  .profile__headline {
+    margin-top: var(--space-2);
+    font: var(--text-meta);
+    color: var(--color-text-subtle);
+  }
+
+  .profile__bio {
+    max-width: 65ch;
+    color: var(--color-text-muted);
+  }
+
+  .profile__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-self: stretch;
+  }
+
+  @media (min-width: 900px) {
+    .profile {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    .profile > :global(.language-switcher) {
+      align-self: flex-start;
+    }
+
+    .profile__avatar {
+      width: 96px;
+      height: 96px;
+    }
+
+    .profile__name {
+      font: var(--text-display);
+      letter-spacing: var(--tracking-tight);
     }
   }
 </style>

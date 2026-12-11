@@ -1,6 +1,6 @@
 # Mini Portfólio
 
-Este é o meu mini portfólio online, no estilo de um cartão de perfil do Discord, com minhas redes sociais e os projetos fixados no meu GitHub. Disponível em português e inglês.
+Este é o meu mini portfólio online: um ponto de acesso rápido aos sistemas que já coloquei no ar, aos meus projetos de código aberto e aos meus contatos. Segue o tema claro ou escuro do sistema e está disponível em português e inglês.
 
 🔗 **https://rochapaesc.github.io/MiniPortfolio/**
 
@@ -8,7 +8,7 @@ Este é o meu mini portfólio online, no estilo de um cartão de perfil do Disco
 
 - [Astro](https://astro.build) (site estático, sem JavaScript no navegador)
 - TypeScript
-- CSS com design tokens
+- CSS com design tokens (veja o [DESIGN.md](DESIGN.md))
 - ESLint e Prettier
 - GitHub Actions + GitHub Pages
 - Lighthouse CI (acessibilidade e SEO nota 100 obrigatória)
@@ -17,17 +17,19 @@ Este é o meu mini portfólio online, no estilo de um cartão de perfil do Disco
 
 ```text
 src/
-├── assets/          # Ícones e imagens processados no build
+├── assets/          # Prints dos trabalhos, otimizados no build
 ├── components/
-│   ├── profile/     # Partes do cartão de perfil
-│   ├── projects/    # Cartões de repositórios do GitHub
-│   └── ui/          # Componentes genéricos reutilizáveis (abas, links...)
+│   ├── layout/      # Partes fixas da página (rodapé)
+│   ├── open-source/ # Repositórios do GitHub e a cobrinha
+│   ├── profile/     # Coluna de apresentação (foto, bio, contatos)
+│   ├── ui/          # Componentes genéricos reutilizáveis (botões, selos...)
+│   └── works/       # Cartões dos trabalhos
 ├── config/          # Metadados do site (título, descrição, idioma)
-├── content/         # Textos do perfil em Markdown, um diretório por idioma
+├── content/works/   # Um arquivo YAML por trabalho
 ├── data/            # Dados do perfil e links das redes sociais
 ├── i18n/            # Idiomas e textos da interface traduzidos
 ├── layouts/         # Estrutura base das páginas (<head>, etc.)
-├── lib/             # Integrações (API do GitHub, plugins de Markdown)
+├── lib/             # Integrações (API do GitHub)
 ├── loaders/         # Loaders de content collections (repositórios do GitHub)
 ├── pages/           # Rotas do site
 ├── styles/          # Estilos globais e tokens
@@ -37,12 +39,12 @@ src/
 
 Para alterar o conteúdo, basta editar:
 
-- `src/data/profile.ts`: nome, cargo, avatar e banner
+- `src/content/works/*.yaml`: os trabalhos (nome, descrição em cada idioma, status, print, links). O print fica em `src/assets/works/`, em 16:10
+- `src/data/profile.ts`: nome, cargo, avatar, e-mail de contato e currículo
 - `src/data/social-links.ts`: links das redes sociais
-- `src/content/sections/<idioma>/*.md`: seções de texto ("Sobre mim", "Nota"...)
-- `src/i18n/ui.ts`: textos da interface (abas, botões, textos alternativos) em cada idioma
+- `src/i18n/ui.ts`: textos da interface (bio, botões, textos alternativos) em cada idioma
 
-A aba **Projetos** é gerada no build a partir dos repositórios fixados no perfil do GitHub. Para mudar o que aparece, basta fixar ou desafixar repositórios no GitHub. O site é reconstruído a cada push e toda segunda-feira, então as mudanças aparecem sozinhas.
+A seção **Código aberto** é gerada no build a partir dos repositórios fixados no perfil do GitHub. Para mudar o que aparece, basta fixar ou desafixar repositórios no GitHub. O site é reconstruído a cada push e toda segunda-feira, então as mudanças aparecem sozinhas.
 
 ## 💻 Rodando localmente
 
@@ -54,7 +56,7 @@ npm install
 npm run dev
 ```
 
-Sem token, a aba Projetos mostra os repositórios atualizados mais recentemente. Para ver os fixados, defina `GITHUB_TOKEN` (veja `.env.example`):
+Sem token, a seção Código aberto mostra os repositórios atualizados mais recentemente. Para ver os fixados, defina `GITHUB_TOKEN` (veja `.env.example`):
 
 ```bash
 GITHUB_TOKEN=$(gh auth token) npm run dev

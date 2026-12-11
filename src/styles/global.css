@@ -1,5 +1,5 @@
-@import '@fontsource/roboto/400.css';
-@import '@fontsource/roboto/700.css';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 @import './tokens.css';
 
 /* Reset básico */
@@ -29,33 +29,17 @@ svg {
 }
 
 body {
-  display: grid;
-  place-items: center;
   min-height: 100dvh;
-  padding: var(--spacing-md);
-  font-family: var(--font-family-base);
+  font: var(--text-body);
   color: var(--color-text);
-  background: var(--color-surface-sunken) url('../assets/images/background.png') center / cover
-    no-repeat;
+  background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
-}
-
-h1 {
-  font-size: var(--font-size-h1);
-  line-height: var(--line-height-heading);
-  letter-spacing: var(--letter-spacing-h1);
-}
-
-h2 {
-  font-size: var(--font-size-h2);
-  line-height: var(--line-height-heading);
-  letter-spacing: var(--letter-spacing-h2);
-  text-transform: uppercase;
+  text-rendering: optimizeLegibility;
 }
 
 /* Contorno de foco visível apenas para navegação por teclado */
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

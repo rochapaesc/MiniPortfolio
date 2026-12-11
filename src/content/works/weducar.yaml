@@ -1,0 +1,11 @@
+name: Weducar
+order: 1
+featured: true
+status: live
+image: ../../assets/works/weducar.png
+description:
+  pt-br: Sistema de gestão escolar com notas, boletins, frequência e comunicação com as famílias pelo WhatsApp.
+  en: School management system with grades, report cards, attendance and parent communication over WhatsApp.
+links:
+  - type: website
+    url: https://lp.weducar.com/

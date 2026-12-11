@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  /** Texto auxiliar ao lado do título, em fonte mono (ex.: quantidade). */
+  note?: string | number;
+}
+
+const { id, title, note } = Astro.props;
+---
+
+<div class="section-heading">
+  <h2 id={id} class="section-heading__title">
+    {title}
+  </h2>
+  {note !== undefined && <span class="section-heading__note">{note}</span>}
+</div>
+
+<style>
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .section-heading__title {
+    font: var(--text-heading);
+  }
+
+  .section-heading__note {
+    font: var(--text-meta);
+    color: var(--color-text-subtle);
+  }
+</style>

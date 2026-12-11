@@ -1,10 +1,8 @@
 // @ts-check
-import { satteri } from '@astrojs/markdown-satteri';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, envField } from 'astro/config';
 
 import { DEFAULT_LOCALE, LOCALE_KEYS, LOCALES } from './src/i18n/config';
-import { externalLinks } from './src/lib/markdown/external-links';
 
 // https://astro.build/config
 export default defineConfig({
@@ -30,15 +28,12 @@ export default defineConfig({
   ],
   env: {
     schema: {
-      // Opcional: com ele, a aba Projetos mostra os repositórios fixados no perfil do GitHub
+      // Opcional: com ele, a seção Código aberto mostra os repositórios fixados no perfil do GitHub
       GITHUB_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   image: {
     // Permite que o Astro baixe e otimize o avatar do GitHub durante o build
     domains: ['avatars.githubusercontent.com'],
-  },
-  markdown: {
-    processor: satteri({ hastPlugins: [externalLinks] }),
   },
 });

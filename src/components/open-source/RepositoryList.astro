@@ -1,0 +1,140 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArrowUpRightIcon from '@tabler/icons/outline/arrow-up-right.svg';
+import StarIcon from '@tabler/icons/outline/star.svg';
+
+import Button from '@/components/ui/Button.astro';
+import { pluralKey, resolveLocale, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  repositories: CollectionEntry<'repositories'>[];
+  githubUsername: string;
+}
+
+const { repositories, githubUsername } = Astro.props;
+const t = useTranslations(resolveLocale(Astro.currentLocale));
+---
+
+{repositories.length > 0 ? (
+  <ul class="repo-list">
+    {repositories.map(({ data: { name, description, url, stars, language } }) => (
+      <li>
+        <a class="repo-list__row" href={url} target="_blank" rel="noopener noreferrer">
+          <span class="repo-list__text">
+            <span class="repo-list__name">{name}</span>
+            {description && <span class="repo-list__description">{description}</span>}
+          </span>
+          <span class="repo-list__stats">
+            {language && (
+              <span class="repo-list__stat">
+                <span
+                  class="repo-list__language-dot"
+                  style={{ '--language-color': language.color ?? 'var(--color-text-subtle)' }}
+                  aria-hidden="true"
+                />
+                {language.name}
+              </span>
+            )}
+            {stars > 0 && (
+              <span class="repo-list__stat">
+                <StarIcon width={14} height={14} aria-hidden="true" />
+                {stars}
+                <span class="sr-only">{t(pluralKey('repos.star', stars))}</span>
+              </span>
+            )}
+          </span>
+          <span class="sr-only">{t('links.opensInNewTab')}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="repo-list__empty">{t('repos.empty')}</p>
+)}
+
+<div class="repo-list__all">
+  <Button
+    variant="quiet"
+    href={`https://github.com/${githubUsername}?tab=repositories`}
+    icon={ArrowUpRightIcon}
+  >
+    {t('repos.viewAll')}
+  </Button>
+</div>
+
+<style>
+  .repo-list {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .repo-list li + li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .repo-list__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    transition: background-color var(--transition-fast);
+  }
+
+  .repo-list__row:hover {
+    background-color: var(--color-surface-muted);
+  }
+
+  .repo-list__row:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .repo-list__text {
+    display: flex;
+    flex: 1 1 16rem;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .repo-list__name {
+    font: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .repo-list__description {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  .repo-list__stats {
+    display: flex;
+    gap: var(--space-3);
+    font: var(--text-meta);
+    color: var(--color-text-subtle);
+  }
+
+  .repo-list__stat {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .repo-list__language-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background-color: var(--language-color);
+  }
+
+  .repo-list__empty {
+    color: var(--color-text-muted);
+  }
+
+  .repo-list__all {
+    margin: var(--space-2) 0 0 calc(var(--space-2) * -1);
+  }
+</style>

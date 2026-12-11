@@ -1,50 +1,81 @@
-/* Design tokens: cores, tipografia e espaçamentos usados em todo o site. */
+/* Design tokens. Valores e papéis documentados em DESIGN.md. */
 :root {
-  /* Cores (paleta inspirada no perfil do Discord) */
-  --color-surface-card: #232428;
-  --color-surface-sunken: #111214;
-  --color-text: aliceblue;
-  --color-text-muted: #b5bac1;
-  --color-border: #444444;
-  --color-border-hover: #6d6f78;
-  --color-surface-hover: #1e1f22;
-  --color-divider: rgb(255 255 255 / 0.2);
-  --color-link: #4da3ff;
-  --color-focus: #4da3ff;
+  color-scheme: light dark;
+
+  /* Cores: tema claro */
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-text: #18181b;
+  --color-text-muted: #52525b;
+  --color-text-subtle: #6b6b74;
+  --color-primary: #15803d;
+  --color-primary-hover: #166534;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #dcfce7;
+  --color-on-primary-soft: #14532d;
+  --color-warning: #946200;
 
   /* Tipografia */
-  --font-family-base: 'Roboto', sans-serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
-  --font-size-h1: 20px;
-  --font-size-h2: 14px;
-  --font-size-body: 14px;
+  --text-display: 600 2rem/1.15 var(--font-sans);
+  --text-title: 600 1.5rem/1.25 var(--font-sans);
+  --text-heading: 600 1.25rem/1.3 var(--font-sans);
+  --text-lg: 600 1.125rem/1.4 var(--font-sans);
+  --text-body: 400 1rem/1.6 var(--font-sans);
+  --text-sm: 500 0.875rem/1.5 var(--font-sans);
+  --text-meta: 400 0.8125rem/1.4 var(--font-mono);
+  --text-xs: 500 0.75rem/1.4 var(--font-sans);
+  --tracking-tight: -0.02em;
 
-  --line-height-heading: 1.4;
-  --line-height-body: 1.6;
+  /* Espaçamento (base 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
 
-  --letter-spacing-h1: 0.5px;
-  --letter-spacing-h2: 1px;
+  /* Layout */
+  --layout-max-width: 1120px;
+  --layout-mobile-width: 560px;
+  --aside-width: 320px;
 
-  /* Espaçamentos */
-  --spacing-xxs: 4px;
-  --spacing-xs: 8px;
-  --spacing-sm: 12px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-
-  /* Layout do cartão */
-  --card-max-width: 600px;
-  --banner-height: 105px;
-  --avatar-size: 130px;
-  --avatar-border: 6px;
-  --avatar-offset-x: 22px;
+  /* Forma */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
 
   /* Movimento */
-  --transition-fast: 150ms ease;
+  --transition-fast: 150ms ease-out;
+}
 
-  /* Bordas */
-  --radius-sm: 4px;
-  --radius-md: 5px;
-  --radius-lg: 10px;
+/* Cores: tema escuro, seguindo a preferência do sistema */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0a0a0b;
+    --color-surface: #141416;
+    --color-surface-muted: #1d1d20;
+    --color-border: #27272a;
+    --color-border-strong: #3f3f46;
+    --color-text: #fafafa;
+    --color-text-muted: #a1a1aa;
+    --color-text-subtle: #8b8b94;
+    --color-primary: #4ade80;
+    --color-primary-hover: #86efac;
+    --color-on-primary: #052e16;
+    --color-primary-soft: #0f2a1a;
+    --color-on-primary-soft: #86efac;
+    --color-warning: #facc15;
+  }
 }

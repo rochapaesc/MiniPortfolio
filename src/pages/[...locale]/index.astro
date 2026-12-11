@@ -2,11 +2,16 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 
-import ProfileCard from '@/components/profile/ProfileCard.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import ContributionSnake from '@/components/open-source/ContributionSnake.astro';
+import RepositoryList from '@/components/open-source/RepositoryList.astro';
+import ProfileHeader from '@/components/profile/ProfileHeader.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import WorkList from '@/components/works/WorkList.astro';
 import { PROFILE } from '@/data/profile';
 import { SOCIAL_LINKS } from '@/data/social-links';
 import { DEFAULT_LOCALE, LOCALE_KEYS } from '@/i18n/config';
-import { resolveLocale } from '@/i18n/utils';
+import { resolveLocale, useTranslations } from '@/i18n/utils';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { sortByOrder } from '@/utils/collections';
 
@@ -16,22 +21,84 @@ export const getStaticPaths = (() =>
     params: { locale: locale === DEFAULT_LOCALE ? undefined : locale },
   }))) satisfies GetStaticPaths;
 
-const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(resolveLocale(Astro.currentLocale));
 
-const sections = sortByOrder(
-  await getCollection({
-    name: 'sections',
-    filter: (entry) => entry.id.startsWith(`${locale}/`),
-  }),
-);
+const works = sortByOrder(await getCollection({ name: 'works' }));
 const repositories = sortByOrder(await getCollection({ name: 'repositories' }));
 ---
 
 <BaseLayout>
-  <ProfileCard
-    profile={PROFILE}
-    sections={sections}
-    links={SOCIAL_LINKS}
-    repositories={repositories}
-  />
+  <div class="page">
+    <div class="page__aside">
+      <ProfileHeader profile={PROFILE} links={SOCIAL_LINKS} />
+    </div>
+
+    <main class="page__main">
+      <section aria-labelledby="works-title">
+        <SectionHeading id="works-title" title={t('works.title')} note={works.length} />
+        <WorkList works={works} />
+      </section>
+
+      <section aria-labelledby="open-source-title">
+        <SectionHeading
+          id="open-source-title"
+          title={t('openSource.title')}
+          note={t('openSource.subtitle')}
+        />
+        <ContributionSnake />
+        <RepositoryList repositories={repositories} githubUsername={PROFILE.githubUsername} />
+      </section>
+    </main>
+
+    <div class="page__footer">
+      <SiteFooter />
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  /* Celular: uma coluna, estilo central de links */
+  .page {
+    display: grid;
+    gap: var(--space-12);
+    max-width: var(--layout-mobile-width);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-5);
+  }
+
+  .page__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-14);
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .page {
+      padding: var(--space-12) var(--space-8);
+    }
+  }
+
+  /* Desktop: apresentação à esquerda, trabalhos à direita */
+  @media (min-width: 900px) {
+    .page {
+      grid-template-columns: var(--aside-width) minmax(0, 1fr);
+      column-gap: var(--space-16);
+      align-items: start;
+      max-width: var(--layout-max-width);
+      padding: var(--space-16) var(--space-12);
+    }
+
+    .page__footer {
+      grid-column: 2;
+    }
+  }
+
+  /* A coluna só fica fixa quando cabe inteira na altura da tela */
+  @media (min-width: 900px) and (min-height: 760px) {
+    .page__aside {
+      position: sticky;
+      top: var(--space-16);
+    }
+  }
+</style>

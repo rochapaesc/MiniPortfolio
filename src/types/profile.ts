@@ -5,8 +5,8 @@ export interface Profile {
   headline: string;
   githubUsername: string;
   avatarUrl: string;
-  /** SVG da cobrinha gerado pelo Platane/snk; carregado em tempo real para continuar atualizado. */
-  bannerUrl: string;
+  contactEmail: string;
+  resumeUrl: string;
 }
 
 export interface SocialLink {

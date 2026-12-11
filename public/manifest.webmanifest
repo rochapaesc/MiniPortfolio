@@ -1,13 +1,13 @@
 {
   "name": "Gabriel Rocha",
   "short_name": "Gabriel Rocha",
-  "description": "Mini portfólio de Gabriel Rocha, engenheiro de software com foco em back-end e mobile.",
+  "description": "Gabriel Rocha, engenheiro de software. Sistemas que já coloquei no ar, código aberto e contato.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111214",
-  "theme_color": "#111214",
+  "background_color": "#fafafa",
+  "theme_color": "#fafafa",
   "icons": [
     {
       "src": "favicon/android-chrome-192x192.png",

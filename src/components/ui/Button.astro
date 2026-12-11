@@ -1,0 +1,91 @@
+---
+import type { SvgComponent } from 'astro/types';
+import type { HTMLAttributes } from 'astro/types';
+
+import { useTranslations, resolveLocale } from '@/i18n/utils';
+import { isExternalUrl } from '@/utils/url';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
+  href: string;
+  /** primary: ação principal da tela · secondary: ações de apoio · quiet: ações dentro de cartões */
+  variant?: 'primary' | 'secondary' | 'quiet';
+  icon?: SvgComponent;
+}
+
+const { href, variant = 'secondary', icon: Icon, class: className, ...attrs } = Astro.props;
+const t = useTranslations(resolveLocale(Astro.currentLocale));
+const external = isExternalUrl(href);
+---
+
+<a
+  class:list={['button', `button--${variant}`, className]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  {...attrs}
+>
+  {Icon && <Icon class="button__icon" aria-hidden="true" />}
+  <slot />
+  {external && <span class="sr-only">{t('links.opensInNewTab')}</span>}
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 44px;
+    padding: 0 var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font: var(--text-sm);
+    white-space: nowrap;
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .button__icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+
+  .button--primary {
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+  }
+
+  .button--primary:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  .button--secondary {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  .button--secondary:hover {
+    background-color: var(--color-surface-muted);
+    border-color: var(--color-border-strong);
+  }
+
+  .button--quiet {
+    height: 36px;
+    padding: 0 var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .button--quiet:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface-muted);
+  }
+
+  .button--quiet .button__icon {
+    width: 16px;
+    height: 16px;
+  }
+</style>

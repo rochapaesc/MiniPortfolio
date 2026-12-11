@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import { resolveLocale, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  status: CollectionEntry<'works'>['data']['status'];
+}
+
+const { status } = Astro.props;
+const t = useTranslations(resolveLocale(Astro.currentLocale));
+---
+
+<!-- O status é sempre ponto + texto, nunca só a cor -->
+<span class:list={['status-badge', `status-badge--${status}`]}>{t(`works.status.${status}`)}</span>
+
+<style>
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    font: var(--text-xs);
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-muted);
+  }
+
+  .status-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: currentColor;
+  }
+
+  .status-badge--live {
+    color: var(--color-on-primary-soft);
+    background-color: var(--color-primary-soft);
+  }
+
+  .status-badge--live::before {
+    background-color: var(--color-primary);
+  }
+
+  .status-badge--development::before {
+    background-color: var(--color-warning);
+  }
+
+  .status-badge--archived {
+    color: var(--color-text-subtle);
+  }
+</style>

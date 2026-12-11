@@ -54,7 +54,12 @@ const alternateLocales = LOCALE_KEYS.filter((key) => key !== locale);
     <meta name="twitter:card" content="summary" />
 
     <!-- Ícones e instalação como app -->
-    <meta name="theme-color" content={SITE.themeColor} />
+    <meta
+      name="theme-color"
+      content={SITE.themeColor.light}
+      media="(prefers-color-scheme: light)"
+    />
+    <meta name="theme-color" content={SITE.themeColor.dark} media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="icon" href={withBase('/favicon/favicon.ico')} sizes="any" />

@@ -1,0 +1,37 @@
+---
+import { PROFILE } from '@/data/profile';
+import { resolveLocale, useTranslations } from '@/i18n/utils';
+
+const t = useTranslations(resolveLocale(Astro.currentLocale));
+// Gerada pelo Platane/snk no repositório de perfil, em uma versão para cada tema
+const baseUrl = `https://raw.githubusercontent.com/${PROFILE.githubUsername}/${PROFILE.githubUsername}/output/github-contribution-grid-snake`;
+---
+
+<div class="contribution-snake">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset={`${baseUrl}-dark.svg`} />
+    <img
+      src={`${baseUrl}.svg`}
+      alt={t('openSource.snakeAlt')}
+      width="880"
+      height="192"
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+</div>
+
+<style>
+  .contribution-snake {
+    margin-bottom: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+  }
+
+  .contribution-snake img {
+    width: 100%;
+    height: auto;
+  }
+</style>

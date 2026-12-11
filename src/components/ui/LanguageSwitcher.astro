@@ -12,7 +12,6 @@ const t = useTranslations(currentLocale);
   <ul class="language-switcher__list">
     {LOCALE_KEYS.map((locale) => {
       const { label, shortLabel, htmlLang } = LOCALES[locale];
-      const isCurrent = locale === currentLocale;
 
       return (
         <li>
@@ -21,7 +20,7 @@ const t = useTranslations(currentLocale);
             href={getRelativeLocaleUrl(locale)}
             hreflang={htmlLang}
             lang={htmlLang}
-            aria-current={isCurrent ? 'page' : undefined}
+            aria-current={locale === currentLocale ? 'page' : undefined}
           >
             <span aria-hidden="true">{shortLabel}</span>
             <span class="sr-only">{label}</span>
@@ -37,17 +36,15 @@ const t = useTranslations(currentLocale);
     display: flex;
     padding: 2px;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-full);
   }
 
   .language-switcher__link {
     display: block;
-    padding: 2px var(--spacing-xs);
-    border-radius: 2px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: var(--letter-spacing-h1);
-    color: var(--color-text-muted);
+    padding: 6px 10px;
+    border-radius: var(--radius-full);
+    font: 500 0.75rem/1 var(--font-mono);
+    color: var(--color-text-subtle);
     transition:
       color var(--transition-fast),
       background-color var(--transition-fast);
@@ -59,6 +56,6 @@ const t = useTranslations(currentLocale);
 
   .language-switcher__link[aria-current='page'] {
     color: var(--color-text);
-    background-color: var(--color-surface-hover);
+    background-color: var(--color-surface-muted);
   }
 </style>
