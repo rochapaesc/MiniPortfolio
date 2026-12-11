@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { title = SITE.title, description = SITE.description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -17,19 +18,32 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Abre como app (sem barra do navegador) quando adicionado à tela inicial -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+    <!-- Prévia ao compartilhar o link (Open Graph / Twitter) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={SITE.socialImage} />
+    <meta property="og:image:alt" content={`Foto de perfil de ${SITE.title}`} />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Ícones e instalação como app -->
+    <meta name="theme-color" content={SITE.themeColor} />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-
     <link rel="icon" href={withBase('/favicon/favicon.ico')} sizes="any" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon/favicon.svg')} />
     <link rel="apple-touch-icon" href={withBase('/favicon/apple-touch-icon.png')} />
-    <link rel="manifest" href={withBase('/manifest.json')} />
-
-    <title>{title}</title>
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
   </head>
   <body>
     <slot />

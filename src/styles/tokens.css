@@ -6,8 +6,11 @@
   --color-text: aliceblue;
   --color-text-muted: #b5bac1;
   --color-border: #444444;
+  --color-border-hover: #6d6f78;
+  --color-surface-hover: #1e1f22;
   --color-divider: rgb(255 255 255 / 0.2);
   --color-link: #4da3ff;
+  --color-focus: #4da3ff;
 
   /* Tipografia */
   --font-family-base: 'Roboto', sans-serif;
@@ -29,6 +32,16 @@
   --spacing-md: 16px;
   --spacing-lg: 24px;
   --spacing-xl: 32px;
+
+  /* Layout do cartão */
+  --card-max-width: 600px;
+  --banner-height: 105px;
+  --avatar-size: 130px;
+  --avatar-border: 6px;
+  --avatar-offset-x: 22px;
+
+  /* Movimento */
+  --transition-fast: 150ms ease;
 
   /* Bordas */
   --radius-sm: 4px;

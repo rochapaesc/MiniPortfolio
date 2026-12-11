@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rochapaesc.github.io/MiniPortfolio/sitemap-index.xml

@@ -43,17 +43,14 @@ const { profile, sections, links } = Astro.props;
 
 <style>
   .profile-card {
-    width: 600px;
-    height: 80%;
+    width: 100%;
+    max-width: var(--card-max-width);
     border-radius: var(--radius-lg);
     background-color: var(--color-surface-card);
   }
 
   .profile-card__body {
-    display: flex;
-    flex-direction: column;
     padding: var(--spacing-md);
-    color: var(--color-text);
   }
 
   .profile-card__panel {
@@ -76,29 +73,6 @@ const { profile, sections, links } = Astro.props;
   }
 
   .profile-card__content {
-    max-height: 50vh;
     padding: var(--spacing-xxs);
-    overflow-y: auto;
-  }
-
-  .profile-card__content::-webkit-scrollbar {
-    width: 5px;
-    background-color: transparent;
-  }
-
-  .profile-card__content::-webkit-scrollbar-thumb {
-    border-radius: var(--radius-sm);
-    background: var(--color-surface-card);
-  }
-
-  @media (max-width: 768px) {
-    .profile-card {
-      width: 85%;
-      max-height: 90vh;
-    }
-
-    .profile-card__content {
-      max-height: 43vh;
-    }
   }
 </style>

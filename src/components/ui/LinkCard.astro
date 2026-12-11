@@ -23,6 +23,7 @@ const isExternal = isExternalUrl(href);
   <span class="link-card__label">
     <Icon class="link-card__icon" width={20} height={20} aria-hidden="true" />
     {label}
+    {isExternal && <span class="sr-only">(abre em nova aba)</span>}
   </span>
   <ArrowUpRightIcon class="link-card__arrow" width={16} height={16} aria-hidden="true" />
 </a>
@@ -38,6 +39,14 @@ const isExternal = isExternalUrl(href);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     font-size: 16px;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast);
+  }
+
+  .link-card:hover {
+    border-color: var(--color-border-hover);
+    background-color: var(--color-surface-hover);
   }
 
   .link-card__label {
@@ -49,5 +58,13 @@ const isExternal = isExternalUrl(href);
   .link-card__icon,
   .link-card__arrow {
     flex-shrink: 0;
+  }
+
+  .link-card__arrow {
+    transition: transform var(--transition-fast);
+  }
+
+  .link-card:hover .link-card__arrow {
+    transform: translate(2px, -2px);
   }
 </style>
