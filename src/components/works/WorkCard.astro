@@ -13,6 +13,8 @@ import { resolveLocale, useTranslations } from '@/i18n/utils';
 
 interface Props {
   work: CollectionEntry<'works'>['data'];
+  /** Quando todos os trabalhos estão em produção, o status aparece uma vez no título da seção. */
+  showStatus?: boolean;
 }
 
 const LINK_ICONS = {
@@ -22,30 +24,42 @@ const LINK_ICONS = {
   'app-store': BrandAppleIcon,
 } as const;
 
-const { work } = Astro.props;
+const { work, showStatus = true } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 
-const meta = [work.role, ...work.stack, work.year].filter(Boolean);
+const meta = [...work.stack, work.year].filter(Boolean);
+// O print também leva ao primeiro link, para quem clica na imagem
+const primaryLink = work.private ? undefined : work.links[0];
 ---
 
-<article class:list={['work-card', { 'work-card--featured': work.featured }]}>
-  <!-- Sem print, o cartão fica compacto, só com o texto -->
+<article class="work-card">
   {work.image && (
     <div class="work-card__media">
-      <Image
-        src={work.image}
-        alt={t('works.screenshotAlt', { name: work.name })}
-        widths={[400, 640, 960, 1280]}
-        sizes="(min-width: 900px) 480px, calc(100vw - 80px)"
-      />
+      {primaryLink ? (
+        <a href={primaryLink.url} tabindex="-1" aria-hidden="true">
+          <Image
+            src={work.image}
+            alt=""
+            widths={[400, 640, 960, 1280]}
+            sizes="(min-width: 900px) 600px, (min-width: 640px) 520px, calc(100vw - 82px)"
+          />
+        </a>
+      ) : (
+        <Image
+          src={work.image}
+          alt={t('works.screenshotAlt', { name: work.name })}
+          widths={[400, 640, 960, 1280]}
+          sizes="(min-width: 900px) 600px, (min-width: 640px) 520px, calc(100vw - 82px)"
+        />
+      )}
     </div>
   )}
 
   <div class="work-card__body">
     <div class="work-card__title-row">
       <h3 class="work-card__title">{work.name}</h3>
-      <StatusBadge status={work.status} />
+      {showStatus && <StatusBadge status={work.status} />}
     </div>
 
     <p class="work-card__description">{work.description[locale]}</p>
@@ -84,8 +98,7 @@ const meta = [work.role, ...work.stack, work.year].filter(Boolean);
   .work-card {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
-    height: 100%;
+    gap: var(--space-5);
     padding: var(--space-5);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -105,16 +118,27 @@ const meta = [work.role, ...work.stack, work.year].filter(Boolean);
     background-color: var(--color-surface-muted);
   }
 
+  .work-card__media a,
   .work-card__media img {
+    display: block;
     width: 100%;
     height: 100%;
+  }
+
+  .work-card__media img {
     object-fit: cover;
     object-position: top;
   }
 
+  /* Prints claros ofuscam no tema escuro */
+  @media (prefers-color-scheme: dark) {
+    .work-card__media img {
+      filter: brightness(0.88);
+    }
+  }
+
   .work-card__body {
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: var(--space-2);
   }
@@ -128,20 +152,23 @@ const meta = [work.role, ...work.stack, work.year].filter(Boolean);
   }
 
   .work-card__title {
-    font: var(--text-lg);
+    font: var(--text-title);
+    letter-spacing: var(--tracking-tight);
   }
 
   .work-card__description {
+    max-width: 60ch;
     color: var(--color-text-muted);
   }
 
-  /* Papel · stack · ano. A linha só quebra entre itens, nunca no meio de um */
+  /* Stack · ano. A linha só quebra entre itens, nunca no meio de um */
   .work-card__meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.5ch;
     font: var(--text-meta);
     color: var(--color-text-subtle);
+    font-variant-numeric: tabular-nums;
   }
 
   .work-card__meta li {
@@ -157,26 +184,15 @@ const meta = [work.role, ...work.stack, work.year].filter(Boolean);
     flex-wrap: wrap;
     gap: var(--space-1);
     /* Alinha o texto do primeiro botão com o restante do conteúdo */
-    margin: auto 0 0 calc(var(--space-2) * -1);
-    padding-top: var(--space-2);
+    margin: var(--space-1) 0 0 calc(var(--space-3) * -1);
   }
 
   .work-card__private {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    margin-top: auto;
     padding-top: var(--space-2);
     font: var(--text-sm);
     color: var(--color-text-subtle);
-  }
-
-  @media (min-width: 900px) {
-    .work-card--featured:has(.work-card__media) {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      align-items: center;
-      gap: var(--space-6);
-    }
   }
 </style>

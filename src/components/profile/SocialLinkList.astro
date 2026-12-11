@@ -13,14 +13,7 @@ const t = useTranslations(resolveLocale(Astro.currentLocale));
 <ul class="social-links" aria-label={t('socials.label')}>
   {links.map(({ label, href, icon: Icon }) => (
     <li>
-      <a
-        class="social-links__link"
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${label} ${t('links.opensInNewTab')}`}
-        title={label}
-      >
+      <a class="social-links__link" href={href} aria-label={label} title={label}>
         <Icon width={20} height={20} aria-hidden="true" />
       </a>
     </li>
@@ -37,21 +30,19 @@ const t = useTranslations(resolveLocale(Astro.currentLocale));
   .social-links__link {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--color-border);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-full);
     color: var(--color-text-muted);
     background-color: var(--color-surface);
     transition:
       color var(--transition-fast),
-      background-color var(--transition-fast),
-      border-color var(--transition-fast);
+      background-color var(--transition-fast);
   }
 
   .social-links__link:hover {
     color: var(--color-text);
     background-color: var(--color-surface-muted);
-    border-color: var(--color-border-strong);
   }
 </style>

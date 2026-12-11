@@ -1,9 +1,7 @@
 name: Weducar
 order: 1
-featured: true
 status: live
 image: ../../assets/works/weducar.png
-role: Full-stack
 stack: [Python/Django, PostgreSQL, React, Astro]
 year: 2025
 description:

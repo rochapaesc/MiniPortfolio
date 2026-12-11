@@ -2,7 +2,6 @@ name: Licittudo
 order: 3
 status: live
 image: ../../assets/works/licittudo.png
-role: Full-stack
 stack: [Python/Django, PostgreSQL, React, Astro]
 year: 2026
 description:

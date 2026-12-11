@@ -2,7 +2,6 @@ name: WScan
 order: 2
 status: live
 image: ../../assets/works/wscan.png
-role: Full-stack
 stack: [Python/Django, PostgreSQL, React, Flutter]
 year: 2026
 description:

@@ -1,9 +1,5 @@
 ---
-import type { SvgComponent } from 'astro/types';
-import type { HTMLAttributes } from 'astro/types';
-
-import { useTranslations, resolveLocale } from '@/i18n/utils';
-import { isExternalUrl } from '@/utils/url';
+import type { HTMLAttributes, SvgComponent } from 'astro/types';
 
 interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
   href: string;
@@ -13,20 +9,11 @@ interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
 }
 
 const { href, variant = 'secondary', icon: Icon, class: className, ...attrs } = Astro.props;
-const t = useTranslations(resolveLocale(Astro.currentLocale));
-const external = isExternalUrl(href);
 ---
 
-<a
-  class:list={['button', `button--${variant}`, className]}
-  href={href}
-  target={external ? '_blank' : undefined}
-  rel={external ? 'noopener noreferrer' : undefined}
-  {...attrs}
->
+<a class:list={['button', `button--${variant}`, className]} href={href} {...attrs}>
   {Icon && <Icon class="button__icon" aria-hidden="true" />}
   <slot />
-  {external && <span class="sr-only">{t('links.opensInNewTab')}</span>}
 </a>
 
 <style>
@@ -35,7 +22,7 @@ const external = isExternalUrl(href);
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    height: 44px;
+    min-height: 44px;
     padding: 0 var(--space-4);
     border: 1px solid transparent;
     border-radius: var(--radius-md);
@@ -65,17 +52,16 @@ const external = isExternalUrl(href);
   .button--secondary {
     color: var(--color-text);
     background-color: var(--color-surface);
-    border-color: var(--color-border);
+    border-color: var(--color-border-strong);
   }
 
   .button--secondary:hover {
     background-color: var(--color-surface-muted);
-    border-color: var(--color-border-strong);
   }
 
+  /* Sem fundo nem borda, mas com a mesma área de toque de 44px */
   .button--quiet {
-    height: 36px;
-    padding: 0 var(--space-2);
+    padding: 0 var(--space-3);
     color: var(--color-text-muted);
   }
 

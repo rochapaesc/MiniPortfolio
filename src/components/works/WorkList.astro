@@ -5,15 +5,17 @@ import WorkCard from '@/components/works/WorkCard.astro';
 
 interface Props {
   works: CollectionEntry<'works'>[];
+  showStatus?: boolean;
 }
 
-const { works } = Astro.props;
+const { works, showStatus } = Astro.props;
 ---
 
+<!-- Um trabalho por linha, na largura toda da coluna: o print é o que mais importa -->
 <ul class="work-list">
   {works.map(({ data }) => (
-    <li class:list={{ 'work-list__item--featured': data.featured }}>
-      <WorkCard work={data} />
+    <li>
+      <WorkCard work={data} showStatus={showStatus} />
     </li>
   ))}
 </ul>
@@ -21,23 +23,6 @@ const { works } = Astro.props;
 <style>
   .work-list {
     display: grid;
-    gap: var(--space-4);
-  }
-
-  @media (min-width: 640px) {
-    .work-list {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .work-list__item--featured {
-      grid-column: 1 / -1;
-    }
-  }
-
-  /* Entre 640px e 900px a coluna principal ocupa no máximo 560px: um cartão por linha */
-  @media (min-width: 640px) and (max-width: 899px) {
-    .work-list {
-      grid-template-columns: 1fr;
-    }
+    gap: var(--space-5);
   }
 </style>

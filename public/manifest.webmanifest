@@ -1,13 +1,13 @@
 {
   "name": "Gabriel Rocha",
   "short_name": "Gabriel Rocha",
-  "description": "Gabriel Rocha, desenvolvedor full-stack. Sistemas que coloquei no ar, código aberto e contato.",
+  "description": "Gabriel Rocha, engenheiro de software com foco em back-end e mobile. Criou o Weducar, o WScan e o Licittudo, sistemas em produção.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fafafa",
-  "theme_color": "#fafafa",
+  "background_color": "#f7f8f6",
+  "theme_color": "#f7f8f6",
   "icons": [
     {
       "src": "favicon/android-chrome-192x192.png",

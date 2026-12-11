@@ -2,7 +2,7 @@
 interface Props {
   id: string;
   title: string;
-  /** Texto auxiliar ao lado do título, em fonte mono (ex.: quantidade). */
+  /** Texto auxiliar ao lado do título (ex.: "todos em produção"). */
   note?: string | number;
 }
 
@@ -29,7 +29,8 @@ const { id, title, note } = Astro.props;
   }
 
   .section-heading__note {
-    font: var(--text-meta);
+    font: var(--text-sm);
+    font-weight: 400;
     color: var(--color-text-subtle);
   }
 </style>

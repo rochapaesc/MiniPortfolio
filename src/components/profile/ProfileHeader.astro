@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import FileCvIcon from '@tabler/icons/outline/file-cv.svg';
+import LinkedInIcon from '@tabler/icons/outline/brand-linkedin.svg';
 import MailIcon from '@tabler/icons/outline/mail.svg';
 
 import SocialLinkList from '@/components/profile/SocialLinkList.astro';
@@ -18,9 +18,11 @@ const { profile, links } = Astro.props;
 const t = useTranslations(resolveLocale(Astro.currentLocale));
 ---
 
-<!-- Coluna de apresentação: fixa à esquerda no desktop, topo da página no celular -->
+<!-- Coluna de apresentação: fixa à esquerda no desktop, compacta no topo no celular -->
 <header class="profile">
-  <LanguageSwitcher />
+  <div class="profile__language">
+    <LanguageSwitcher />
+  </div>
 
   <Image
     class="profile__avatar"
@@ -33,76 +35,131 @@ const t = useTranslations(resolveLocale(Astro.currentLocale));
     fetchpriority="high"
   />
 
-  <div>
+  <div class="profile__identity">
     <h1 class="profile__name">{profile.name}</h1>
-    <p class="profile__headline">{profile.headline}</p>
+    <!-- Cargo e áreas: a linha só quebra entre itens -->
+    <ul class="profile__headline">
+      {profile.headline.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
   </div>
 
   <p class="profile__bio">{t('profile.bio')}</p>
 
-  <div class="profile__actions">
-    <Button variant="primary" href={`mailto:${profile.contactEmail}`} icon={MailIcon}>
-      {t('actions.contact')}
-    </Button>
-    <Button href={profile.resumeUrl} icon={FileCvIcon}>
-      {t('actions.resume')}
-    </Button>
+  <div class="profile__contact">
+    <div class="profile__actions">
+      <Button variant="primary" href={`mailto:${profile.contactEmail}`} icon={MailIcon}>
+        {t('actions.contact')}
+      </Button>
+      <Button href={profile.linkedinUrl} icon={LinkedInIcon}>
+        {t('actions.linkedin')}
+      </Button>
+    </div>
+    <!-- Endereço visível e selecionável, para quem não usa um app de e-mail -->
+    <p class="profile__email">{profile.contactEmail}</p>
   </div>
 
   <SocialLinkList links={links} />
 </header>
 
 <style>
+  /* Celular: foto ao lado do nome, idioma no canto, tudo alinhado à esquerda */
   .profile {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'avatar identity language'
+      'bio bio bio'
+      'contact contact contact'
+      'socials socials socials';
     align-items: center;
-    gap: var(--space-6);
-    text-align: center;
+    gap: var(--space-5) var(--space-4);
   }
 
-  .profile > :global(.language-switcher) {
-    align-self: flex-end;
+  .profile__language {
+    grid-area: language;
+    align-self: start;
   }
 
   .profile__avatar {
-    width: 80px;
-    height: 80px;
+    grid-area: avatar;
+    width: 56px;
+    height: 56px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-full);
+  }
+
+  .profile__identity {
+    grid-area: identity;
   }
 
   .profile__name {
     font: var(--text-title);
     letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
   }
 
   .profile__headline {
-    margin-top: var(--space-2);
-    font: var(--text-meta);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5ch;
+    margin-top: var(--space-1);
+    font: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .profile__headline li {
+    white-space: nowrap;
+  }
+
+  .profile__headline li:not(:last-child)::after {
+    content: ' ·';
     color: var(--color-text-subtle);
   }
 
   .profile__bio {
+    grid-area: bio;
     max-width: 65ch;
     color: var(--color-text-muted);
   }
 
-  .profile__actions {
+  .profile__contact {
+    grid-area: contact;
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    align-self: stretch;
   }
 
+  .profile__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .profile__actions > :global(.button) {
+    flex: 1 1 9rem;
+  }
+
+  .profile__email {
+    font: var(--text-meta);
+    color: var(--color-text-subtle);
+    user-select: all;
+    overflow-wrap: anywhere;
+  }
+
+  .profile > :global(.social-links) {
+    grid-area: socials;
+  }
+
+  /* Desktop: coluna vertical, com mais espaço para a foto */
   @media (min-width: 900px) {
     .profile {
+      display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      text-align: start;
-    }
-
-    .profile > :global(.language-switcher) {
-      align-self: flex-start;
+      gap: var(--space-6);
     }
 
     .profile__avatar {
@@ -110,9 +167,16 @@ const t = useTranslations(resolveLocale(Astro.currentLocale));
       height: 96px;
     }
 
-    .profile__name {
-      font: var(--text-display);
-      letter-spacing: var(--tracking-tight);
+    .profile__contact {
+      align-self: stretch;
+    }
+
+    .profile__actions {
+      flex-direction: column;
+    }
+
+    .profile__actions > :global(.button) {
+      flex: none;
     }
   }
 </style>

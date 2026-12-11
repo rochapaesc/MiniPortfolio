@@ -19,6 +19,7 @@ const t = useTranslations(locale);
 const { title = SITE.title, description = t('site.description') } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const alternateLocales = LOCALE_KEYS.filter((key) => key !== locale);
+const socialImageUrl = new URL(withBase(SITE.socialImage.path), Astro.site);
 ---
 
 <!doctype html>
@@ -49,9 +50,11 @@ const alternateLocales = LOCALE_KEYS.filter((key) => key !== locale);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={SITE.socialImage} />
-    <meta property="og:image:alt" content={t('profile.avatarAlt')} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:width" content={String(SITE.socialImage.width)} />
+    <meta property="og:image:height" content={String(SITE.socialImage.height)} />
+    <meta property="og:image:alt" content={`${SITE.title}: ${description}`} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Ícones e instalação como app -->
     <meta
@@ -62,8 +65,8 @@ const alternateLocales = LOCALE_KEYS.filter((key) => key !== locale);
     <meta name="theme-color" content={SITE.themeColor.dark} media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <link rel="icon" href={withBase('/favicon/favicon.ico')} sizes="any" />
-    <link rel="icon" type="image/svg+xml" href={withBase('/favicon/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon/favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/png" href={withBase('/favicon/favicon-32x32.png')} sizes="32x32" />
     <link rel="apple-touch-icon" href={withBase('/favicon/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/manifest.webmanifest')} />
   </head>

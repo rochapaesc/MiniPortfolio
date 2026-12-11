@@ -3,7 +3,6 @@ import type { GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 
 import SiteFooter from '@/components/layout/SiteFooter.astro';
-import ContributionSnake from '@/components/open-source/ContributionSnake.astro';
 import RepositoryList from '@/components/open-source/RepositoryList.astro';
 import ProfileHeader from '@/components/profile/ProfileHeader.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
@@ -24,10 +23,16 @@ export const getStaticPaths = (() =>
 const t = useTranslations(resolveLocale(Astro.currentLocale));
 
 const works = sortByOrder(await getCollection({ name: 'works' }));
+// Com todos em produção, o status aparece uma vez no título em vez de um selo por cartão
+const allLive = works.every(({ data }) => data.status === 'live');
 const repositories = sortByOrder(await getCollection({ name: 'repositories' }));
 ---
 
 <BaseLayout>
+  <a class="skip-link" href="#works-title">
+    {t('skipLink')}
+  </a>
+
   <div class="page">
     <div class="page__aside">
       <ProfileHeader profile={PROFILE} links={SOCIAL_LINKS} />
@@ -35,17 +40,16 @@ const repositories = sortByOrder(await getCollection({ name: 'repositories' }));
 
     <main class="page__main">
       <section aria-labelledby="works-title">
-        <SectionHeading id="works-title" title={t('works.title')} note={works.length} />
-        <WorkList works={works} />
+        <SectionHeading
+          id="works-title"
+          title={t('works.title')}
+          note={allLive ? t('works.allLive') : undefined}
+        />
+        <WorkList works={works} showStatus={!allLive} />
       </section>
 
       <section aria-labelledby="open-source-title">
-        <SectionHeading
-          id="open-source-title"
-          title={t('openSource.title')}
-          note={t('openSource.subtitle')}
-        />
-        <ContributionSnake />
+        <SectionHeading id="open-source-title" title={t('openSource.title')} />
         <RepositoryList repositories={repositories} githubUsername={PROFILE.githubUsername} />
       </section>
     </main>
@@ -57,6 +61,24 @@ const repositories = sortByOrder(await getCollection({ name: 'repositories' }));
 </BaseLayout>
 
 <style>
+  /* Link para pular a apresentação, visível só quando recebe foco pelo teclado */
+  .skip-link {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 1;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font: var(--text-sm);
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
   /* Celular: uma coluna, estilo central de links */
   .page {
     display: grid;

@@ -28,6 +28,16 @@ svg {
   max-width: 100%;
 }
 
+html {
+  accent-color: var(--color-primary);
+  scrollbar-color: var(--color-border-strong) var(--color-bg);
+}
+
+::selection {
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+}
+
 body {
   min-height: 100dvh;
   font: var(--text-body);
@@ -41,6 +51,11 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* Títulos alvo de âncoras não ficam colados no topo da tela */
+[id] {
+  scroll-margin-top: var(--space-6);
 }
 
 /* Esconde visualmente, mas mantém o conteúdo para leitores de tela */
