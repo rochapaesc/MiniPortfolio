@@ -2,7 +2,7 @@ import type { Profile } from '@/types/profile';
 
 export const PROFILE: Profile = {
   name: 'Gabriel Rocha',
-  headline: 'Software Engineer · Back-end · Mobile',
+  headline: 'Software Engineer · Full-stack',
   githubUsername: 'rochapaesc',
   avatarUrl: 'https://avatars.githubusercontent.com/u/53454609?v=4',
   contactEmail: 'rochagabriell.dev@gmail.com',

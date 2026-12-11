@@ -109,7 +109,7 @@ accessible label. Used for the social row.
 - Title (`text-lg`) + status badge on the same line.
 - One-line description (`text-body`, `text-muted`, max 2 lines).
 - Meta row in Geist Mono (`text-meta`, `text-subtle`): role · stack · year.
-- Actions: quiet buttons ("Acessar", "Repositório", "Loja"). Private work shows a lock badge
+- Actions: quiet buttons ("Ver site", "Repositório", "Google Play"). Private work shows a lock badge
   ("Privado") instead of links; the card itself is not a link.
 - Featured works span the full width of the main column on desktop; others sit in a 2-column grid.
 
