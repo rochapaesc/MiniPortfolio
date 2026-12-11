@@ -1,0 +1,53 @@
+---
+import type { SvgComponent } from 'astro/types';
+
+import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
+import { isExternalUrl } from '@/utils/url';
+
+interface Props {
+  label: string;
+  href: string;
+  icon: SvgComponent;
+}
+
+const { label, href, icon: Icon } = Astro.props;
+const isExternal = isExternalUrl(href);
+---
+
+<a
+  class="link-card"
+  href={href}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener noreferrer' : undefined}
+>
+  <span class="link-card__label">
+    <Icon class="link-card__icon" width={20} height={20} aria-hidden="true" />
+    {label}
+  </span>
+  <ArrowUpRightIcon class="link-card__arrow" width={16} height={16} aria-hidden="true" />
+</a>
+
+<style>
+  .link-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    padding: var(--spacing-sm) var(--spacing-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+  }
+
+  .link-card__label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .link-card__icon,
+  .link-card__arrow {
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+import ProfileHeader from '@/components/profile/ProfileHeader.astro';
+import ProfileSection from '@/components/profile/ProfileSection.astro';
+import SocialLinkList from '@/components/profile/SocialLinkList.astro';
+import Separator from '@/components/ui/Separator.astro';
+import type { Profile, SocialLink } from '@/types/profile';
+
+interface Props {
+  profile: Profile;
+  sections: CollectionEntry<'sections'>[];
+  links: SocialLink[];
+}
+
+const { profile, sections, links } = Astro.props;
+---
+
+<main class="profile-card">
+  <ProfileHeader profile={profile} />
+
+  <div class="profile-card__body">
+    <div class="profile-card__panel">
+      <div class="profile-card__identity">
+        <h1>{profile.name}</h1>
+        <p class="profile-card__headline">{profile.headline}</p>
+      </div>
+
+      <Separator />
+
+      <div class="profile-card__content">
+        {sections.map((section) => (
+          <ProfileSection section={section} />
+        ))}
+
+        <Separator />
+
+        <SocialLinkList links={links} />
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+  .profile-card {
+    width: 600px;
+    height: 80%;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-card);
+  }
+
+  .profile-card__body {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md);
+    color: var(--color-text);
+  }
+
+  .profile-card__panel {
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-sunken);
+  }
+
+  .profile-card__identity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .profile-card__headline {
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    color: var(--color-text-muted);
+  }
+
+  .profile-card__content {
+    max-height: 50vh;
+    padding: var(--spacing-xxs);
+    overflow-y: auto;
+  }
+
+  .profile-card__content::-webkit-scrollbar {
+    width: 5px;
+    background-color: transparent;
+  }
+
+  .profile-card__content::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-card);
+  }
+
+  @media (max-width: 768px) {
+    .profile-card {
+      width: 85%;
+      max-height: 90vh;
+    }
+
+    .profile-card__content {
+      max-height: 43vh;
+    }
+  }
+</style>

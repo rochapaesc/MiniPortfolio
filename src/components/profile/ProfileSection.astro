@@ -1,0 +1,37 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+
+interface Props {
+  section: CollectionEntry<'sections'>;
+}
+
+const { section } = Astro.props;
+const { Content } = await render(section);
+---
+
+<section class="profile-section">
+  <h2 class="profile-section__title">{section.data.title}</h2>
+  <div class="profile-section__body">
+    <Content />
+  </div>
+</section>
+
+<style>
+  .profile-section__title {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .profile-section__body {
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    color: var(--color-text-muted);
+    text-align: justify;
+  }
+
+  /* Estilo para links vindos do Markdown */
+  .profile-section__body :global(a) {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+</style>

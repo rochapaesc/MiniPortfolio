@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+
+import type { Profile } from '@/types/profile';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+
+<header class="profile-header">
+  <div class="profile-header__banner">
+    <!-- <img> comum de propósito: o SVG remoto é atualizado diariamente e não deve ser otimizado no build -->
+    <img class="profile-header__snake" src={profile.bannerUrl} alt={profile.bannerAlt} />
+  </div>
+
+  <div class="profile-header__avatar">
+    <Image
+      class="profile-header__avatar-image"
+      src={profile.avatarUrl}
+      alt={profile.avatarAlt}
+      width={130}
+      height={130}
+      loading="eager"
+    />
+  </div>
+</header>
+
+<style>
+  .profile-header {
+    height: 105px;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .profile-header__banner {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background-color: var(--color-surface-sunken);
+    text-align: center;
+  }
+
+  .profile-header__snake {
+    width: 100%;
+    height: 100%;
+    /* Afasta a animação da área ocupada pelo avatar */
+    padding: 0 var(--spacing-md) 0 160px;
+  }
+
+  .profile-header__avatar {
+    position: relative;
+    top: -64px;
+    left: 22px;
+    width: 130px;
+    height: 130px;
+    border: 6px solid var(--color-surface-card);
+    border-radius: 50%;
+  }
+
+  .profile-header__avatar-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 768px) {
+    .profile-header__banner {
+      text-align: end;
+    }
+
+    .profile-header__snake {
+      padding: 0 var(--spacing-md);
+    }
+  }
+</style>

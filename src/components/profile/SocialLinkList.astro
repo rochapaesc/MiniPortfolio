@@ -1,0 +1,39 @@
+---
+import LinkCard from '@/components/ui/LinkCard.astro';
+import type { SocialLink } from '@/types/profile';
+
+interface Props {
+  links: SocialLink[];
+}
+
+const { links } = Astro.props;
+// No desktop os links ficam em duas colunas, preenchidas de cima para baixo
+const rowsPerColumn = Math.ceil(links.length / 2);
+---
+
+<ul class="social-links" style={{ '--rows': rowsPerColumn }}>
+  {links.map((link) => (
+    <li>
+      <LinkCard {...link} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(var(--rows), auto);
+    grid-auto-flow: column;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+  }
+
+  @media (max-width: 768px) {
+    .social-links {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      grid-auto-flow: row;
+    }
+  }
+</style>

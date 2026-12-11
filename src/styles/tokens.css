@@ -1,0 +1,37 @@
+/* Design tokens: cores, tipografia e espaçamentos usados em todo o site. */
+:root {
+  /* Cores (paleta inspirada no perfil do Discord) */
+  --color-surface-card: #232428;
+  --color-surface-sunken: #111214;
+  --color-text: aliceblue;
+  --color-text-muted: #b5bac1;
+  --color-border: #444444;
+  --color-divider: rgb(255 255 255 / 0.2);
+  --color-link: #4da3ff;
+
+  /* Tipografia */
+  --font-family-base: 'Roboto', sans-serif;
+
+  --font-size-h1: 20px;
+  --font-size-h2: 14px;
+  --font-size-body: 14px;
+
+  --line-height-heading: 1.4;
+  --line-height-body: 1.6;
+
+  --letter-spacing-h1: 0.5px;
+  --letter-spacing-h2: 1px;
+
+  /* Espaçamentos */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Bordas */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 10px;
+}
