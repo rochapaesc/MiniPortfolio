@@ -26,3 +26,26 @@ jobs:
       - run: npm run check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    needs: quality
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # Mede as páginas geradas e falha se as notas ficarem abaixo do lighthouserc.json
+      - uses: treosh/lighthouse-ci-action@v13
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true

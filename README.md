@@ -11,6 +11,7 @@ Este é o meu mini portfólio online, no estilo de um cartão de perfil do Disco
 - CSS com design tokens
 - ESLint e Prettier
 - GitHub Actions + GitHub Pages
+- Lighthouse CI (acessibilidade e SEO nota 100 obrigatória)
 
 ## 🗂️ Estrutura
 
