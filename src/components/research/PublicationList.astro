@@ -1,0 +1,177 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FileTextIcon from '@tabler/icons/outline/file-text.svg';
+
+import { resolveLocale, useTranslations } from '@/i18n/utils';
+
+interface Props {
+  publications: CollectionEntry<'publications'>[];
+}
+
+const { publications } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+const firstAuthored = publications.filter(({ data }) => data.role === 'first-author');
+const coauthored = publications.filter(({ data }) => data.role === 'coauthor');
+
+// "CLEI 2026 · Cidade do México · IEEE"
+const venueLine = (data: CollectionEntry<'publications'>['data']) =>
+  [`${data.venue} ${data.year}`, data.location?.[locale], data.publisher].filter(Boolean);
+---
+
+<p class="research__intro">{t('research.intro')}</p>
+
+{firstAuthored.length > 0 && (
+  <ul class="publication-list">
+    {firstAuthored.map(({ data }) => (
+      <li class="publication">
+        <FileTextIcon class="publication__icon" width={20} height={20} aria-hidden="true" />
+        <div class="publication__body">
+          <!-- Só o título é o link; o ::after estende o clique para o cartão inteiro -->
+          <a class="publication__title" href={data.url}>
+            {data.title}
+          </a>
+          <p class="publication__meta">{data.authors.join(', ')}</p>
+          <ul class="publication__meta publication__venue">
+            {venueLine(data).map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          {data.summary && <p class="publication__summary">{data.summary[locale]}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+)}
+
+{coauthored.map(({ data }) => {
+  // O link entra no meio da frase traduzida: "Também sou coautor de {link} no {venue}."
+  const [before, after] = t('research.coauthored', {
+    venue: `${data.venue} ${data.year}`,
+  }).split('{link}');
+
+  return (
+    <p class="research__coauthored">
+      {before}
+      <a href={data.url}>
+        {t('research.coauthoredLink')}
+        <span class="sr-only">: {data.title}</span>
+      </a>
+      {after}
+    </p>
+  );
+})}
+
+<style>
+  .research__intro {
+    max-width: 65ch;
+    margin-bottom: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .publication-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .publication {
+    position: relative;
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    transition: border-color var(--transition-fast);
+  }
+
+  .publication:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .publication:has(.publication__title:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .publication__icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-primary);
+  }
+
+  .publication__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .publication__title {
+    font: var(--text-body);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-text);
+    text-wrap: pretty;
+  }
+
+  .publication__title:focus-visible {
+    outline: none;
+  }
+
+  .publication__title::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .publication__meta {
+    font: var(--text-meta);
+    color: var(--color-text-subtle);
+  }
+
+  /* Evento · cidade · editora. A linha só quebra entre itens */
+  .publication__venue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5ch;
+  }
+
+  .publication__venue li {
+    white-space: nowrap;
+  }
+
+  .publication__venue li:not(:last-child)::after {
+    content: ' ·';
+  }
+
+  .publication__summary {
+    max-width: 65ch;
+    margin-top: var(--space-2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .research__coauthored {
+    margin-top: var(--space-4);
+    font: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  /* Mesmo estilo do link do Lattes; o padding vertical amplia a área de toque sem mexer na linha */
+  .research__coauthored a {
+    padding-block: 12px;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--transition-fast);
+  }
+
+  .research__coauthored a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

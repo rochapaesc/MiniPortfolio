@@ -7,6 +7,11 @@ export const REPOSITORY_DESCRIPTIONS: Record<string, LocalizedText> = {
     'pt-br': 'Este site, feito em Astro, sem JavaScript no navegador.',
     en: 'This site, built with Astro and no client-side JavaScript.',
   },
+  'shap-nids-post-drift': {
+    'pt-br':
+      'Código do artigo do CLEI 2026: diagnóstico com SHAP de detectores de intrusão que perdem precisão com ataques novos.',
+    en: 'Code for the CLEI 2026 paper: SHAP-based diagnosis of intrusion detectors that lose accuracy as new attacks appear.',
+  },
   'dev.duck': {
     'pt-br': 'Plataforma para publicar materiais de aula e código no IFPI, campus Corrente.',
     en: 'Platform for publishing course materials and code at IFPI, Corrente campus.',

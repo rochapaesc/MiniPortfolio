@@ -1,0 +1,14 @@
+title: A Shap-Guided Diagnostic Framework for Post-Drift Analysis in Network Intrusion Detection Systems
+order: 1
+role: first-author
+authors: [Gabriel R. P. Costa, Ana V. D. Carvalho]
+venue: CLEI
+year: 2026
+location:
+  pt-br: Cidade do México
+  en: Mexico City
+publisher: IEEE
+url: https://ieeexplore.ieee.org/abstract/document/11808720
+summary:
+  pt-br: Quando surgem ataques novos, modelos de detecção de intrusão perdem precisão sem dizer por quê. O método usa SHAP para apontar quais características do tráfego causaram a queda e isolar o tráfego suspeito, sem retreinar o modelo e sem rótulos de produção.
+  en: When new attacks appear, intrusion detection models lose accuracy without saying why. The method uses SHAP to point out which traffic features caused the drop and to isolate the suspicious traffic, with no retraining and no labels from production.

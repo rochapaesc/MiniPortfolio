@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import RepositoryList from '@/components/open-source/RepositoryList.astro';
 import ProfileHeader from '@/components/profile/ProfileHeader.astro';
+import PublicationList from '@/components/research/PublicationList.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import WorkList from '@/components/works/WorkList.astro';
 import { PROFILE } from '@/data/profile';
@@ -25,6 +26,7 @@ const t = useTranslations(resolveLocale(Astro.currentLocale));
 const works = sortByOrder(await getCollection({ name: 'works' }));
 // Com todos em produção, o status aparece uma vez no título em vez de um selo por cartão
 const allLive = works.every(({ data }) => data.status === 'live');
+const publications = sortByOrder(await getCollection({ name: 'publications' }));
 const repositories = sortByOrder(await getCollection({ name: 'repositories' }));
 ---
 
@@ -47,6 +49,13 @@ const repositories = sortByOrder(await getCollection({ name: 'repositories' }));
         />
         <WorkList works={works} showStatus={!allLive} />
       </section>
+
+      {publications.length > 0 && (
+        <section aria-labelledby="research-title">
+          <SectionHeading id="research-title" title={t('research.title')} />
+          <PublicationList publications={publications} />
+        </section>
+      )}
 
       <section aria-labelledby="open-source-title">
         <SectionHeading id="open-source-title" title={t('openSource.title')} />

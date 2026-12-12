@@ -22,7 +22,8 @@ decorative widgets.
 - Everything is left-aligned at every width.
 - Page padding: `20px` mobile, `32px` tablet, `48px` desktop.
 - Column gap: `64px`. Section gap (main): `56px`.
-- Main column: Works (one column on mobile, a 2-column grid from 900px) → Open source → footer.
+- Main column: Works (one column on mobile, a 2-column grid from 900px) → Research → Open source →
+  footer.
 - With an odd number of works, the last card spans the whole grid row. A card at least 560px wide (container query) puts the screenshot beside the text.
 - A skip link ("Pular para os trabalhos") appears on keyboard focus.
 
@@ -133,6 +134,12 @@ keep their buttons on the bottom edge.
 **Open-source row.** Bordered list, not cards: name (`text-sm` 600) as the link, stretched over
 the row, description below it; language dot + stars in Geist Mono on the right. Descriptions come
 from `src/data/repository-descriptions.ts` in each language, with GitHub's text as fallback.
+
+**Publication card.** One bordered card per first-author paper, padding `space-5`: a 20px
+`primary` file icon, then the title (`text-body` 600) as the link, stretched over the card;
+authors and "venue year · city · publisher" in Geist Mono `text-subtle`; a plain-language summary
+in `text-muted`. A short intro line sits above the cards. Co-authored papers get one `text-sm`
+sentence below, with "another paper" as an underlined link styled like the Lattes link.
 
 **Section heading.** `text-heading` + optional note in `text-sm` `text-subtle`. Left-aligned.
 

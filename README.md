@@ -1,7 +1,7 @@
 # Mini Portfólio
 
-Página com os sistemas que coloquei no ar e meus repositórios fixados no GitHub. Segue o tema
-claro ou escuro do sistema e tem versão em inglês em `/en/`.
+Página com os sistemas que coloquei no ar, meus artigos publicados e meus repositórios fixados no
+GitHub. Segue o tema claro ou escuro do sistema e tem versão em inglês em `/en/`.
 
 **https://rochapaesc.github.io/MiniPortfolio/**
 
@@ -26,11 +26,14 @@ src/
 │   ├── layout/          # Rodapé
 │   ├── open-source/     # Lista de repositórios do GitHub
 │   ├── profile/         # Coluna de apresentação: foto, bio, botões e redes
+│   ├── research/        # Artigos publicados
 │   ├── ui/              # Peças reutilizáveis: botão, selo de status, título de seção, idioma
 │   └── works/           # Cartões dos sistemas
 ├── config/site.ts       # Título, cor da barra do navegador e imagem de compartilhamento
-├── content/works/       # Um arquivo YAML por sistema
-├── content.config.ts    # Esquema das coleções (sistemas e repositórios)
+├── content/
+│   ├── publications/    # Um arquivo YAML por artigo
+│   └── works/           # Um arquivo YAML por sistema
+├── content.config.ts    # Esquema das coleções (sistemas, artigos e repositórios)
 ├── data/                # Perfil, redes sociais e descrições dos repositórios
 ├── i18n/                # Idiomas e textos da interface
 ├── layouts/             # <head> com SEO, Open Graph e idiomas alternativos
@@ -48,6 +51,7 @@ src/
 | ----------------------------------------------- | ------------------------------------- |
 | Sistemas (descrição, status, stack, ano, links) | `src/content/works/*.yaml`            |
 | Print de um sistema                             | `src/assets/works/`                   |
+| Artigos (título, autores, evento, link, resumo) | `src/content/publications/*.yaml`     |
 | Nome, cargo, foto, e-mail, LinkedIn e Lattes    | `src/data/profile.ts`                 |
 | Ícones de outros perfis (GitHub, Instagram)     | `src/data/social-links.ts`            |
 | Descrição dos repositórios, por idioma          | `src/data/repository-descriptions.ts` |
@@ -74,6 +78,25 @@ links:
 
 Sem `image`, o cartão aparece só com o texto. O print deve ser de uma tela do sistema, em 16:10
 (1440×900, por exemplo).
+
+Um artigo é um arquivo YAML em `src/content/publications/`:
+
+```yaml
+title: A Shap-Guided Diagnostic Framework for Post-Drift Analysis in Network Intrusion Detection Systems
+order: 1
+role: first-author # first-author vira um cartão; coauthor, uma linha curta abaixo dele
+authors: [Gabriel R. P. Costa, Ana V. D. Carvalho]
+venue: CLEI
+year: 2026
+location: # opcional
+  pt-br: Cidade do México
+  en: Mexico City
+publisher: IEEE # opcional
+url: https://ieeexplore.ieee.org/abstract/document/11808720
+summary: # opcional; aparece só nos de primeira autoria
+  pt-br: Resumo em linguagem simples.
+  en: Plain-language summary.
+```
 
 A seção **Código aberto** vem dos repositórios fixados no meu perfil do GitHub. Para mudar o que
 aparece, é só fixar ou desafixar repositórios lá. A descrição exibida vem de
